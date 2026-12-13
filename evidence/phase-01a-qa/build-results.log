@@ -1,0 +1,50 @@
+2026-12-13T19:26:45+0800
+v22.22.2
+10.9.7
+go version go1.27.1 darwin/arm64
+
+added 2 packages in 289ms
+
+> cloudkumo-readiness-prototype@0.1.0 typecheck
+> tsc --noEmit -p tsconfig.json
+
+
+> cloudkumo-readiness-prototype@0.1.0 build
+> bash build.sh
+
+
+> cloudkumo-readiness-prototype@0.1.0 test:static
+> node tests/static-qa.mjs
+
+Static HTML assets, paired Worker entries and browser-mounted artifacts exist.
+
+> cloudkumo-readiness-prototype@0.1.0 test:model
+> node tests/model-qa.mjs
+
+{
+  "engine": "TypeScript",
+  "seeds": [
+    0,
+    1,
+    42,
+    442376230,
+    1831565813,
+    12648430,
+    2147483648,
+    4294967295
+  ],
+  "compared": 1440,
+  "referenceEvents": 49562,
+  "coverage": {
+    "abort": 404,
+    "unreachable": 875,
+    "delayedRead": 6158,
+    "blockedService": 3903,
+    "blockedAfterSync": 859,
+    "liveReplay": 119,
+    "recordedAfterLastAutomaticEvent": 10
+  },
+  "boundaryChecks": true,
+  "replayGuard": true,
+  "terminalStatus": true
+}

@@ -1,0 +1,149 @@
+{
+  "typical": {
+    "1": {
+      "count": 33,
+      "end_to_end_ms": 0.6,
+      "compute_ms": 0.2,
+      "accumulated_rtt_ms": 0.6,
+      "reply_bytes": 23387,
+      "trace_json_bytes": 16443,
+      "snapshot_json_bytes": 10182,
+      "causal_edges": 93,
+      "causal_pass_ms": 0
+    },
+    "16": {
+      "count": 33,
+      "end_to_end_ms": 0.3,
+      "compute_ms": 0.2,
+      "accumulated_rtt_ms": 0.3,
+      "reply_bytes": 17074,
+      "trace_json_bytes": 16443,
+      "snapshot_json_bytes": 10182,
+      "causal_edges": 93,
+      "causal_pass_ms": 0
+    },
+    "128": {
+      "count": 33,
+      "end_to_end_ms": 0.2,
+      "compute_ms": 0.1,
+      "accumulated_rtt_ms": 0.2,
+      "reply_bytes": 16652,
+      "trace_json_bytes": 16443,
+      "snapshot_json_bytes": 10182,
+      "causal_edges": 93,
+      "causal_pass_ms": 0
+    }
+  },
+  "nearBudget": {
+    "1": {
+      "count": 4096,
+      "end_to_end_ms": 51.1,
+      "compute_ms": 1.7,
+      "accumulated_rtt_ms": 49.8,
+      "reply_bytes": 2957562,
+      "trace_json_bytes": 2091431,
+      "snapshot_json_bytes": 1261588,
+      "causal_edges": 12282,
+      "causal_pass_ms": 0.2
+    },
+    "16": {
+      "count": 4096,
+      "end_to_end_ms": 9.4,
+      "compute_ms": 1.5,
+      "accumulated_rtt_ms": 9.3,
+      "reply_bytes": 2145565,
+      "trace_json_bytes": 2091431,
+      "snapshot_json_bytes": 1261588,
+      "causal_edges": 12282,
+      "causal_pass_ms": 0.2
+    },
+    "128": {
+      "count": 4096,
+      "end_to_end_ms": 5.5,
+      "compute_ms": 1.1,
+      "accumulated_rtt_ms": 5.5,
+      "reply_bytes": 2098199,
+      "trace_json_bytes": 2091431,
+      "snapshot_json_bytes": 1261588,
+      "causal_edges": 12282,
+      "causal_pass_ms": 0.1
+    }
+  },
+  "budget": {
+    "count": 4096,
+    "error": "事件预算耗尽"
+  },
+  "fast_ui_total_ms": 1102.5,
+  "ui_first_expand": {
+    "rows": 240,
+    "synchronousMs": 2.5
+  },
+  "ui_final_expand": {
+    "rows": 4096,
+    "synchronousMs": 45.5
+  },
+  "ui_max_expand": {
+    "rows": 3960,
+    "synchronousMs": 69.30000007152557
+  },
+  "renderer_heap": {
+    "idle": {
+      "Documents": 1,
+      "Nodes": 448,
+      "JSHeapUsedSize": 1788596,
+      "JSHeapTotalSize": 2949120
+    },
+    "collapsed": {
+      "Documents": 1,
+      "Nodes": 1411,
+      "JSHeapUsedSize": 3548776,
+      "JSHeapTotalSize": 4063232
+    },
+    "expanded": {
+      "Documents": 1,
+      "Nodes": 33219,
+      "JSHeapUsedSize": 4029560,
+      "JSHeapTotalSize": 4849664
+    },
+    "reset": {
+      "Documents": 1,
+      "Nodes": 451,
+      "JSHeapUsedSize": 2432624,
+      "JSHeapTotalSize": 3276800
+    }
+  },
+  "renderer_churn": {
+    "resetCycles": 100,
+    "samples": [
+      {
+        "Documents": 1,
+        "Nodes": 457,
+        "JSHeapUsedSize": 2482740,
+        "JSHeapTotalSize": 3538944
+      },
+      {
+        "Documents": 1,
+        "Nodes": 457,
+        "JSHeapUsedSize": 2498244,
+        "JSHeapTotalSize": 3276800
+      },
+      {
+        "Documents": 1,
+        "Nodes": 457,
+        "JSHeapUsedSize": 2537624,
+        "JSHeapTotalSize": 3276800
+      },
+      {
+        "Documents": 1,
+        "Nodes": 457,
+        "JSHeapUsedSize": 2547928,
+        "JSHeapTotalSize": 3276800
+      }
+    ],
+    "liveWorkerOwnership": {
+      "created": 101,
+      "terminated": 100,
+      "unexpected": 0
+    }
+  }
+}
