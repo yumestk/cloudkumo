@@ -1,0 +1,18 @@
+{
+  "seed": 42,
+  "horizon_ms": 14000,
+  "period_ms": 2000,
+  "first_probe_jitter_ms": 250,
+  "failure_threshold": 2,
+  "success_threshold": 1,
+  "slice_delay_ms": 100,
+  "route_delay_ms": 150,
+  "actions": [
+    {"at_ms": 1500, "kind": "request_sample"},
+    {"at_ms": 3500, "kind": "readiness_fault"},
+    {"at_ms": 5500, "kind": "request_sample"},
+    {"at_ms": 8000, "kind": "request_sample"},
+    {"at_ms": 9500, "kind": "readiness_restored"},
+    {"at_ms": 12000, "kind": "request_sample"}
+  ]
+}

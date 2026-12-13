@@ -1,0 +1,4 @@
+readiness-1: stable states and HTTP matched; same Running Pod, zero restarts, readiness 404 Event
+readiness-2: stable states and HTTP matched; same Running Pod, zero restarts, readiness 404 Event
+readiness-3: stable states and HTTP matched; same Running Pod, zero restarts, readiness 404 Event
+simulation: all three stable state projections agreed; virtual and observed times were not compared

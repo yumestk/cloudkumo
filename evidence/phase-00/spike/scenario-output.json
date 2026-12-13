@@ -1,0 +1,630 @@
+{
+  "source": "simulation",
+  "model": "readiness-spike/v1",
+  "input": {
+    "seed": 42,
+    "horizon_ms": 14000,
+    "period_ms": 2000,
+    "first_probe_jitter_ms": 250,
+    "failure_threshold": 2,
+    "success_threshold": 1,
+    "slice_delay_ms": 100,
+    "route_delay_ms": 150,
+    "actions": [
+      {
+        "at_ms": 1500,
+        "kind": "request_sample"
+      },
+      {
+        "at_ms": 3500,
+        "kind": "readiness_fault"
+      },
+      {
+        "at_ms": 5500,
+        "kind": "request_sample"
+      },
+      {
+        "at_ms": 8000,
+        "kind": "request_sample"
+      },
+      {
+        "at_ms": 9500,
+        "kind": "readiness_restored"
+      },
+      {
+        "at_ms": 12000,
+        "kind": "request_sample"
+      }
+    ]
+  },
+  "events": [
+    {
+      "id": 1,
+      "at_ms": 0,
+      "kind": "pod_running",
+      "parents": [],
+      "reason": "单个容器已启动，等待 readiness 探针",
+      "before": {
+        "running": false,
+        "readiness_http_ok": false,
+        "pod_ready": false,
+        "endpoint_ready": false,
+        "service_route": false,
+        "success_streak": 0,
+        "failure_streak": 0,
+        "restarts": 0
+      },
+      "after": {
+        "running": true,
+        "readiness_http_ok": true,
+        "pod_ready": false,
+        "endpoint_ready": false,
+        "service_route": false,
+        "success_streak": 0,
+        "failure_streak": 0,
+        "restarts": 0
+      }
+    },
+    {
+      "id": 8,
+      "at_ms": 215,
+      "kind": "readiness_probe",
+      "parents": [
+        1
+      ],
+      "reason": "/ready 成功，累计连续成功",
+      "before": {
+        "running": true,
+        "readiness_http_ok": true,
+        "pod_ready": false,
+        "endpoint_ready": false,
+        "service_route": false,
+        "success_streak": 0,
+        "failure_streak": 0,
+        "restarts": 0
+      },
+      "after": {
+        "running": true,
+        "readiness_http_ok": true,
+        "pod_ready": true,
+        "endpoint_ready": false,
+        "service_route": false,
+        "success_streak": 1,
+        "failure_streak": 0,
+        "restarts": 0
+      }
+    },
+    {
+      "id": 9,
+      "at_ms": 315,
+      "kind": "endpoint_reconcile",
+      "parents": [
+        8
+      ],
+      "reason": "EndpointSlice 控制器读取当前 Pod Ready 并更新端点条件",
+      "before": {
+        "running": true,
+        "readiness_http_ok": true,
+        "pod_ready": true,
+        "endpoint_ready": false,
+        "service_route": false,
+        "success_streak": 1,
+        "failure_streak": 0,
+        "restarts": 0
+      },
+      "after": {
+        "running": true,
+        "readiness_http_ok": true,
+        "pod_ready": true,
+        "endpoint_ready": true,
+        "service_route": false,
+        "success_streak": 1,
+        "failure_streak": 0,
+        "restarts": 0
+      }
+    },
+    {
+      "id": 11,
+      "at_ms": 465,
+      "kind": "service_sync",
+      "parents": [
+        9
+      ],
+      "reason": "Service 数据面同步当前端点是否可选",
+      "before": {
+        "running": true,
+        "readiness_http_ok": true,
+        "pod_ready": true,
+        "endpoint_ready": true,
+        "service_route": false,
+        "success_streak": 1,
+        "failure_streak": 0,
+        "restarts": 0
+      },
+      "after": {
+        "running": true,
+        "readiness_http_ok": true,
+        "pod_ready": true,
+        "endpoint_ready": true,
+        "service_route": true,
+        "success_streak": 1,
+        "failure_streak": 0,
+        "restarts": 0
+      }
+    },
+    {
+      "id": 2,
+      "at_ms": 1500,
+      "kind": "request_sample",
+      "parents": [
+        11
+      ],
+      "reason": "分别采样直连 Pod 与通过 Service 的新请求",
+      "before": {
+        "running": true,
+        "readiness_http_ok": true,
+        "pod_ready": true,
+        "endpoint_ready": true,
+        "service_route": true,
+        "success_streak": 1,
+        "failure_streak": 0,
+        "restarts": 0
+      },
+      "after": {
+        "running": true,
+        "readiness_http_ok": true,
+        "pod_ready": true,
+        "endpoint_ready": true,
+        "service_route": true,
+        "success_streak": 1,
+        "failure_streak": 0,
+        "restarts": 0
+      },
+      "pod_http_ok": true,
+      "service_http_ok": true
+    },
+    {
+      "id": 10,
+      "at_ms": 2215,
+      "kind": "readiness_probe",
+      "parents": [
+        8,
+        1
+      ],
+      "reason": "/ready 成功，累计连续成功",
+      "before": {
+        "running": true,
+        "readiness_http_ok": true,
+        "pod_ready": true,
+        "endpoint_ready": true,
+        "service_route": true,
+        "success_streak": 1,
+        "failure_streak": 0,
+        "restarts": 0
+      },
+      "after": {
+        "running": true,
+        "readiness_http_ok": true,
+        "pod_ready": true,
+        "endpoint_ready": true,
+        "service_route": true,
+        "success_streak": 1,
+        "failure_streak": 0,
+        "restarts": 0
+      }
+    },
+    {
+      "id": 3,
+      "at_ms": 3500,
+      "kind": "readiness_fault",
+      "parents": [],
+      "reason": "实验动作改变 /ready 的响应，容器仍在运行",
+      "before": {
+        "running": true,
+        "readiness_http_ok": true,
+        "pod_ready": true,
+        "endpoint_ready": true,
+        "service_route": true,
+        "success_streak": 1,
+        "failure_streak": 0,
+        "restarts": 0
+      },
+      "after": {
+        "running": true,
+        "readiness_http_ok": false,
+        "pod_ready": true,
+        "endpoint_ready": true,
+        "service_route": true,
+        "success_streak": 1,
+        "failure_streak": 0,
+        "restarts": 0
+      }
+    },
+    {
+      "id": 12,
+      "at_ms": 4215,
+      "kind": "readiness_probe",
+      "parents": [
+        10,
+        3
+      ],
+      "reason": "/ready 失败，累计连续失败",
+      "before": {
+        "running": true,
+        "readiness_http_ok": false,
+        "pod_ready": true,
+        "endpoint_ready": true,
+        "service_route": true,
+        "success_streak": 1,
+        "failure_streak": 0,
+        "restarts": 0
+      },
+      "after": {
+        "running": true,
+        "readiness_http_ok": false,
+        "pod_ready": true,
+        "endpoint_ready": true,
+        "service_route": true,
+        "success_streak": 0,
+        "failure_streak": 1,
+        "restarts": 0
+      }
+    },
+    {
+      "id": 4,
+      "at_ms": 5500,
+      "kind": "request_sample",
+      "parents": [
+        11
+      ],
+      "reason": "分别采样直连 Pod 与通过 Service 的新请求",
+      "before": {
+        "running": true,
+        "readiness_http_ok": false,
+        "pod_ready": true,
+        "endpoint_ready": true,
+        "service_route": true,
+        "success_streak": 0,
+        "failure_streak": 1,
+        "restarts": 0
+      },
+      "after": {
+        "running": true,
+        "readiness_http_ok": false,
+        "pod_ready": true,
+        "endpoint_ready": true,
+        "service_route": true,
+        "success_streak": 0,
+        "failure_streak": 1,
+        "restarts": 0
+      },
+      "pod_http_ok": true,
+      "service_http_ok": true
+    },
+    {
+      "id": 13,
+      "at_ms": 6215,
+      "kind": "readiness_probe",
+      "parents": [
+        12,
+        3
+      ],
+      "reason": "/ready 失败，累计连续失败",
+      "before": {
+        "running": true,
+        "readiness_http_ok": false,
+        "pod_ready": true,
+        "endpoint_ready": true,
+        "service_route": true,
+        "success_streak": 0,
+        "failure_streak": 1,
+        "restarts": 0
+      },
+      "after": {
+        "running": true,
+        "readiness_http_ok": false,
+        "pod_ready": false,
+        "endpoint_ready": true,
+        "service_route": true,
+        "success_streak": 0,
+        "failure_streak": 2,
+        "restarts": 0
+      }
+    },
+    {
+      "id": 14,
+      "at_ms": 6315,
+      "kind": "endpoint_reconcile",
+      "parents": [
+        13
+      ],
+      "reason": "EndpointSlice 控制器读取当前 Pod Ready 并更新端点条件",
+      "before": {
+        "running": true,
+        "readiness_http_ok": false,
+        "pod_ready": false,
+        "endpoint_ready": true,
+        "service_route": true,
+        "success_streak": 0,
+        "failure_streak": 2,
+        "restarts": 0
+      },
+      "after": {
+        "running": true,
+        "readiness_http_ok": false,
+        "pod_ready": false,
+        "endpoint_ready": false,
+        "service_route": true,
+        "success_streak": 0,
+        "failure_streak": 2,
+        "restarts": 0
+      }
+    },
+    {
+      "id": 16,
+      "at_ms": 6465,
+      "kind": "service_sync",
+      "parents": [
+        14
+      ],
+      "reason": "Service 数据面同步当前端点是否可选",
+      "before": {
+        "running": true,
+        "readiness_http_ok": false,
+        "pod_ready": false,
+        "endpoint_ready": false,
+        "service_route": true,
+        "success_streak": 0,
+        "failure_streak": 2,
+        "restarts": 0
+      },
+      "after": {
+        "running": true,
+        "readiness_http_ok": false,
+        "pod_ready": false,
+        "endpoint_ready": false,
+        "service_route": false,
+        "success_streak": 0,
+        "failure_streak": 2,
+        "restarts": 0
+      }
+    },
+    {
+      "id": 5,
+      "at_ms": 8000,
+      "kind": "request_sample",
+      "parents": [
+        16
+      ],
+      "reason": "分别采样直连 Pod 与通过 Service 的新请求",
+      "before": {
+        "running": true,
+        "readiness_http_ok": false,
+        "pod_ready": false,
+        "endpoint_ready": false,
+        "service_route": false,
+        "success_streak": 0,
+        "failure_streak": 2,
+        "restarts": 0
+      },
+      "after": {
+        "running": true,
+        "readiness_http_ok": false,
+        "pod_ready": false,
+        "endpoint_ready": false,
+        "service_route": false,
+        "success_streak": 0,
+        "failure_streak": 2,
+        "restarts": 0
+      },
+      "pod_http_ok": true,
+      "service_http_ok": false
+    },
+    {
+      "id": 15,
+      "at_ms": 8215,
+      "kind": "readiness_probe",
+      "parents": [
+        13,
+        3
+      ],
+      "reason": "/ready 失败，累计连续失败",
+      "before": {
+        "running": true,
+        "readiness_http_ok": false,
+        "pod_ready": false,
+        "endpoint_ready": false,
+        "service_route": false,
+        "success_streak": 0,
+        "failure_streak": 2,
+        "restarts": 0
+      },
+      "after": {
+        "running": true,
+        "readiness_http_ok": false,
+        "pod_ready": false,
+        "endpoint_ready": false,
+        "service_route": false,
+        "success_streak": 0,
+        "failure_streak": 2,
+        "restarts": 0
+      }
+    },
+    {
+      "id": 6,
+      "at_ms": 9500,
+      "kind": "readiness_restored",
+      "parents": [],
+      "reason": "实验动作改变 /ready 的响应，容器仍在运行",
+      "before": {
+        "running": true,
+        "readiness_http_ok": false,
+        "pod_ready": false,
+        "endpoint_ready": false,
+        "service_route": false,
+        "success_streak": 0,
+        "failure_streak": 2,
+        "restarts": 0
+      },
+      "after": {
+        "running": true,
+        "readiness_http_ok": true,
+        "pod_ready": false,
+        "endpoint_ready": false,
+        "service_route": false,
+        "success_streak": 0,
+        "failure_streak": 2,
+        "restarts": 0
+      }
+    },
+    {
+      "id": 17,
+      "at_ms": 10215,
+      "kind": "readiness_probe",
+      "parents": [
+        15,
+        6
+      ],
+      "reason": "/ready 成功，累计连续成功",
+      "before": {
+        "running": true,
+        "readiness_http_ok": true,
+        "pod_ready": false,
+        "endpoint_ready": false,
+        "service_route": false,
+        "success_streak": 0,
+        "failure_streak": 2,
+        "restarts": 0
+      },
+      "after": {
+        "running": true,
+        "readiness_http_ok": true,
+        "pod_ready": true,
+        "endpoint_ready": false,
+        "service_route": false,
+        "success_streak": 1,
+        "failure_streak": 0,
+        "restarts": 0
+      }
+    },
+    {
+      "id": 18,
+      "at_ms": 10315,
+      "kind": "endpoint_reconcile",
+      "parents": [
+        17
+      ],
+      "reason": "EndpointSlice 控制器读取当前 Pod Ready 并更新端点条件",
+      "before": {
+        "running": true,
+        "readiness_http_ok": true,
+        "pod_ready": true,
+        "endpoint_ready": false,
+        "service_route": false,
+        "success_streak": 1,
+        "failure_streak": 0,
+        "restarts": 0
+      },
+      "after": {
+        "running": true,
+        "readiness_http_ok": true,
+        "pod_ready": true,
+        "endpoint_ready": true,
+        "service_route": false,
+        "success_streak": 1,
+        "failure_streak": 0,
+        "restarts": 0
+      }
+    },
+    {
+      "id": 20,
+      "at_ms": 10465,
+      "kind": "service_sync",
+      "parents": [
+        18
+      ],
+      "reason": "Service 数据面同步当前端点是否可选",
+      "before": {
+        "running": true,
+        "readiness_http_ok": true,
+        "pod_ready": true,
+        "endpoint_ready": true,
+        "service_route": false,
+        "success_streak": 1,
+        "failure_streak": 0,
+        "restarts": 0
+      },
+      "after": {
+        "running": true,
+        "readiness_http_ok": true,
+        "pod_ready": true,
+        "endpoint_ready": true,
+        "service_route": true,
+        "success_streak": 1,
+        "failure_streak": 0,
+        "restarts": 0
+      }
+    },
+    {
+      "id": 7,
+      "at_ms": 12000,
+      "kind": "request_sample",
+      "parents": [
+        20
+      ],
+      "reason": "分别采样直连 Pod 与通过 Service 的新请求",
+      "before": {
+        "running": true,
+        "readiness_http_ok": true,
+        "pod_ready": true,
+        "endpoint_ready": true,
+        "service_route": true,
+        "success_streak": 1,
+        "failure_streak": 0,
+        "restarts": 0
+      },
+      "after": {
+        "running": true,
+        "readiness_http_ok": true,
+        "pod_ready": true,
+        "endpoint_ready": true,
+        "service_route": true,
+        "success_streak": 1,
+        "failure_streak": 0,
+        "restarts": 0
+      },
+      "pod_http_ok": true,
+      "service_http_ok": true
+    },
+    {
+      "id": 19,
+      "at_ms": 12215,
+      "kind": "readiness_probe",
+      "parents": [
+        17,
+        6
+      ],
+      "reason": "/ready 成功，累计连续成功",
+      "before": {
+        "running": true,
+        "readiness_http_ok": true,
+        "pod_ready": true,
+        "endpoint_ready": true,
+        "service_route": true,
+        "success_streak": 1,
+        "failure_streak": 0,
+        "restarts": 0
+      },
+      "after": {
+        "running": true,
+        "readiness_http_ok": true,
+        "pod_ready": true,
+        "endpoint_ready": true,
+        "service_route": true,
+        "success_streak": 1,
+        "failure_streak": 0,
+        "restarts": 0
+      }
+    }
+  ]
+}

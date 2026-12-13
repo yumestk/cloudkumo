@@ -1,0 +1,182 @@
+[
+  {
+    "trial": 1,
+    "normal": {
+      "stage": "normal",
+      "utc": "2026-12-13T09:22:43.286642+00:00",
+      "pod_observed_s": 1.247,
+      "slice_observed_s": 1.288,
+      "pod_ready": "True",
+      "endpoints_ready": [
+        true
+      ],
+      "phase": "Running",
+      "uid": "8e97d903-81f8-4082-9d6a-5a91e6584a38",
+      "restarts": [
+        0
+      ],
+      "pod_first_s": 1.247,
+      "slice_first_s": 0.978,
+      "PodIP": 1.588,
+      "Service": 1.657
+    },
+    "fault": {
+      "stage": "fault",
+      "utc": "2026-12-13T09:22:47.101200+00:00",
+      "pod_observed_s": 3.329,
+      "slice_observed_s": 3.372,
+      "pod_ready": "False",
+      "endpoints_ready": [
+        false
+      ],
+      "phase": "Running",
+      "uid": "8e97d903-81f8-4082-9d6a-5a91e6584a38",
+      "restarts": [
+        0
+      ],
+      "pod_first_s": 3.329,
+      "slice_first_s": 3.372,
+      "PodIP": 3.48,
+      "Service": 4.556
+    },
+    "recovery": {
+      "stage": "recovery",
+      "utc": "2026-12-13T09:22:49.067999+00:00",
+      "pod_observed_s": 0.626,
+      "slice_observed_s": 0.66,
+      "pod_ready": "True",
+      "endpoints_ready": [
+        true
+      ],
+      "phase": "Running",
+      "uid": "8e97d903-81f8-4082-9d6a-5a91e6584a38",
+      "restarts": [
+        0
+      ],
+      "pod_first_s": 0.626,
+      "slice_first_s": 0.66,
+      "PodIP": 0.773,
+      "Service": 0.847
+    }
+  },
+  {
+    "trial": 2,
+    "normal": {
+      "stage": "normal",
+      "utc": "2026-12-13T09:22:50.055701+00:00",
+      "pod_observed_s": 0.57,
+      "slice_observed_s": 0.603,
+      "pod_ready": "True",
+      "endpoints_ready": [
+        true
+      ],
+      "phase": "Running",
+      "uid": "3499f840-06a2-42e2-928d-f2ec2ad72ddb",
+      "restarts": [
+        0
+      ],
+      "pod_first_s": 0.57,
+      "slice_first_s": 0.603,
+      "PodIP": 0.873,
+      "Service": 0.951
+    },
+    "fault": {
+      "stage": "fault",
+      "utc": "2026-12-13T09:22:54.134843+00:00",
+      "pod_observed_s": 3.604,
+      "slice_observed_s": 3.652,
+      "pod_ready": "False",
+      "endpoints_ready": [
+        false
+      ],
+      "phase": "Running",
+      "uid": "3499f840-06a2-42e2-928d-f2ec2ad72ddb",
+      "restarts": [
+        0
+      ],
+      "pod_first_s": 3.604,
+      "slice_first_s": 3.652,
+      "PodIP": 3.789,
+      "Service": 4.908
+    },
+    "recovery": {
+      "stage": "recovery",
+      "utc": "2026-12-13T09:22:56.160258+00:00",
+      "pod_observed_s": 0.612,
+      "slice_observed_s": 0.65,
+      "pod_ready": "True",
+      "endpoints_ready": [
+        true
+      ],
+      "phase": "Running",
+      "uid": "3499f840-06a2-42e2-928d-f2ec2ad72ddb",
+      "restarts": [
+        0
+      ],
+      "pod_first_s": 0.612,
+      "slice_first_s": 0.65,
+      "PodIP": 0.753,
+      "Service": 0.82
+    }
+  },
+  {
+    "trial": 3,
+    "normal": {
+      "stage": "normal",
+      "utc": "2026-12-13T09:22:57.997710+00:00",
+      "pod_observed_s": 1.45,
+      "slice_observed_s": 1.485,
+      "pod_ready": "True",
+      "endpoints_ready": [
+        true
+      ],
+      "phase": "Running",
+      "uid": "0efef853-313a-4b6f-ae8c-b95fa4c4e8f6",
+      "restarts": [
+        0
+      ],
+      "pod_first_s": 1.45,
+      "slice_first_s": 1.485,
+      "PodIP": 1.749,
+      "Service": 1.828
+    },
+    "fault": {
+      "stage": "fault",
+      "utc": "2026-12-13T09:23:02.130000+00:00",
+      "pod_observed_s": 3.681,
+      "slice_observed_s": 3.718,
+      "pod_ready": "False",
+      "endpoints_ready": [
+        false
+      ],
+      "phase": "Running",
+      "uid": "0efef853-313a-4b6f-ae8c-b95fa4c4e8f6",
+      "restarts": [
+        0
+      ],
+      "pod_first_s": 3.681,
+      "slice_first_s": 3.718,
+      "PodIP": 3.825,
+      "Service": 4.914
+    },
+    "recovery": {
+      "stage": "recovery",
+      "utc": "2026-12-13T09:23:04.126594+00:00",
+      "pod_observed_s": 0.638,
+      "slice_observed_s": 0.68,
+      "pod_ready": "True",
+      "endpoints_ready": [
+        true
+      ],
+      "phase": "Running",
+      "uid": "0efef853-313a-4b6f-ae8c-b95fa4c4e8f6",
+      "restarts": [
+        0
+      ],
+      "pod_first_s": 0.638,
+      "slice_first_s": 0.68,
+      "PodIP": 0.8,
+      "Service": 0.874
+    }
+  }
+]

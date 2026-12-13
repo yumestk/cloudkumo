@@ -1,0 +1,29 @@
+[
+  {
+    "action": "apply",
+    "start_utc": "2026-12-13T09:22:49.364543+00:00",
+    "acknowledged_utc": "2026-12-13T09:22:49.452807+00:00",
+    "start_s": 0.004,
+    "ack_s": 0.092,
+    "stdout": "pod/demo created\nservice/demo created\npod/observer created\n",
+    "stderr": ""
+  },
+  {
+    "action": "fault",
+    "start_utc": "2026-12-13T09:22:50.403907+00:00",
+    "acknowledged_utc": "2026-12-13T09:22:50.483185+00:00",
+    "start_s": 1.044,
+    "ack_s": 1.123,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "action": "recovery",
+    "start_utc": "2026-12-13T09:22:55.392297+00:00",
+    "acknowledged_utc": "2026-12-13T09:22:55.510584+00:00",
+    "start_s": 6.032,
+    "ack_s": 6.15,
+    "stdout": "",
+    "stderr": ""
+  }
+]

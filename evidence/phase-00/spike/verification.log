@@ -1,0 +1,21 @@
+2026-12-13T17:24:29+0800
+go version go1.27.1 darwin/arm64
+v18.20.8
+=== RUN   TestNormalFaultRecovery
+--- PASS: TestNormalFaultRecovery (0.00s)
+=== RUN   TestSameTimestampAndShortFault
+--- PASS: TestSameTimestampAndShortFault (0.00s)
+=== RUN   TestLateReconcileReadsLatestState
+--- PASS: TestLateReconcileReadsLatestState (0.00s)
+=== RUN   TestReplayAndSeed
+--- PASS: TestReplayAndSeed (0.00s)
+=== RUN   TestHorizonBudgetAndInputs
+--- PASS: TestHorizonBudgetAndInputs (0.00s)
+PASS
+ok  	cloudkumo.local/readiness-spike	0.631s
+Native replay and Node WASM output: byte-identical
+ 4645077 <LAB_TMP>/readiness.wasm
+   16992 <GO_WASM_LIB>/wasm_exec.js
+ 4662069 total
+WASM gzip bytes:  1292693
+b39a21d487efcd5a62ac3ad7c5e808a6c141b4eb6684af570d925c869b664759  ../../evidence/phase-00/spike/scenario-output.json

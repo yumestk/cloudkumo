@@ -1,0 +1,149 @@
+2026-12-13T17:21:03+0800
+Darwin arm64
+cluster=cloudkumo-p0-43b366d28d42 docker_context=desktop-linux node_image=kindest/node:v1.35.0@sha256:452d707d4862f52530247495d180205e029056831160e22870e37e3f6c1ac31f
+29.5.3 arm64
+kind v0.31.0 go1.25.5 darwin/arm64
+Client Version: v1.34.1
+Kustomize Version: v5.7.1
+sha256:a7dbc319b1438115a207e11930dc4bb3e643dcb3ec0bdd694bb36cd8fad289ec ["busybox@sha256:a7dbc319b1438115a207e11930dc4bb3e643dcb3ec0bdd694bb36cd8fad289ec"] linux/arm64
+sha256:452d707d4862f52530247495d180205e029056831160e22870e37e3f6c1ac31f ["kindest/node@sha256:452d707d4862f52530247495d180205e029056831160e22870e37e3f6c1ac31f"] linux/arm64
+["busybox@sha256:a7dbc319b1438115a207e11930dc4bb3e643dcb3ec0bdd694bb36cd8fad289ec"]
+using docker due to KIND_EXPERIMENTAL_PROVIDER
+Creating cluster "cloudkumo-p0-43b366d28d42" ...
+ • Ensuring node image (kindest/node:v1.35.0) 🖼  ...
+ ✓ Ensuring node image (kindest/node:v1.35.0) 🖼
+ • Preparing nodes 📦   ...
+ ✓ Preparing nodes 📦 
+ • Writing configuration 📜  ...
+ ✓ Writing configuration 📜
+ • Starting control-plane 🕹️  ...
+ ✓ Starting control-plane 🕹️
+ • Installing CNI 🔌  ...
+ ✓ Installing CNI 🔌
+ • Installing StorageClass 💾  ...
+ ✓ Installing StorageClass 💾
+ • Waiting ≤ 2m30s for control-plane = Ready ⏳  ...
+ ✓ Waiting ≤ 2m30s for control-plane = Ready ⏳
+ • Ready after 16s 💚
+Set kubectl context to "kind-cloudkumo-p0-43b366d28d42"
+You can now use your cluster with:
+
+kubectl cluster-info --context kind-cloudkumo-p0-43b366d28d42 --kubeconfig <LAB_TMP>/kubeconfig
+
+Have a question, bug, or feature request? Let us know! https://kind.sigs.k8s.io/#community 🙂
+docker.io/library/busybox:1.37.0        	saved	
+application/vnd.oci.image.manifest.v1+json sha256:d82c2ab94640ded77cf76514ce6a84870761105058a4a9e51b05a8a79be97a6c
+Importing	elapsed: 0.1 s	total:   0.0 B	(0.0 B/s)	
+{
+  "info": {
+    "chainID": "sha256:eb380aebecfca9bc8f9229d9aefcb5b08b26a21c3a8467090b1bc55309729d93",
+    "imageSpec": {
+      "architecture": "arm64",
+      "config": {
+        "Cmd": [
+          "sh"
+        ],
+        "Env": [
+          "PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
+        ]
+      },
+      "created": "2024-09-26T21:31:42Z",
+      "history": [
+        {
+          "created": "2024-09-26T21:31:42Z",
+          "created_by": "BusyBox 1.37.0 (glibc), Debian 13"
+        }
+      ],
+      "os": "linux",
+      "rootfs": {
+        "diff_ids": [
+          "sha256:eb380aebecfca9bc8f9229d9aefcb5b08b26a21c3a8467090b1bc55309729d93"
+        ],
+        "type": "layers"
+      },
+      "variant": "v8"
+    }
+  },
+  "status": {
+    "id": "sha256:ad4f11f7c85f87c0a6d6c0fe492ad53f9cdcff6e8c88b881360c70eff701c67b",
+    "pinned": false,
+    "repoDigests": [],
+    "repoTags": [
+      "docker.io/library/busybox:1.37.0"
+    ],
+    "size": "1901860",
+    "username": ""
+  }
+}
+{
+  "clientVersion": {
+    "major": "1",
+    "minor": "34",
+    "gitVersion": "v1.34.1",
+    "gitCommit": "93248f9ae092f571eb870b7664c534bfc7d00f03",
+    "gitTreeState": "clean",
+    "buildDate": "2025-09-09T19:44:50Z",
+    "goVersion": "go1.24.6",
+    "compiler": "gc",
+    "platform": "darwin/arm64"
+  },
+  "kustomizeVersion": "v5.7.1",
+  "serverVersion": {
+    "major": "1",
+    "minor": "35",
+    "emulationMajor": "1",
+    "emulationMinor": "35",
+    "minCompatibilityMajor": "1",
+    "minCompatibilityMinor": "34",
+    "gitVersion": "v1.35.0",
+    "gitCommit": "66452049f3d692768c39c797b21b793dce80314e",
+    "gitTreeState": "clean",
+    "buildDate": "2025-12-17T12:32:07Z",
+    "goVersion": "go1.25.5",
+    "compiler": "gc",
+    "platform": "linux/arm64"
+  }
+}
+NAME                                      STATUS   ROLES           AGE   VERSION   INTERNAL-IP   EXTERNAL-IP   OS-IMAGE                         KERNEL-VERSION     CONTAINER-RUNTIME
+cloudkumo-p0-43b366d28d42-control-plane   Ready    control-plane   20s   v1.35.0   172.21.0.2    <none>        Debian GNU/Linux 12 (bookworm)   6.12.76-linuxkit   containerd://2.2.0
+Traceback (most recent call last):
+  File "<WORKSPACE>/experiments/readiness/observe.py", line 148, in <module>
+    normal = await_state("normal", True, origin)
+  File "<WORKSPACE>/experiments/readiness/observe.py", line 61, in await_state
+    endpoints = [e for s in slices["items"] for e in s["endpoints"]
+                                                     ~^^^^^^^^^^^^^
+TypeError: 'NoneType' object is not iterable
+using docker due to KIND_EXPERIMENTAL_PROVIDER
+Exporting logs for cluster "cloudkumo-p0-43b366d28d42" to:
+<LAB_TMP>/kind-logs
+docker-info.txt
+cloudkumo-p0-43b366d28d42-control-plane/images.log
+cloudkumo-p0-43b366d28d42-control-plane/journal.log
+cloudkumo-p0-43b366d28d42-control-plane/kubelet.log
+cloudkumo-p0-43b366d28d42-control-plane/containerd.log
+cloudkumo-p0-43b366d28d42-control-plane/kubernetes-version.txt
+cloudkumo-p0-43b366d28d42-control-plane/serial.log
+cloudkumo-p0-43b366d28d42-control-plane/pods/kube-system_coredns-7d764666f9-5gnfs_258238a2-779b-447a-8118-d5819949d813/coredns/0.log
+cloudkumo-p0-43b366d28d42-control-plane/pods/kube-system_kube-controller-manager-cloudkumo-p0-43b366d28d42-control-plane_77b3a1e900424a2f01f20b0c7d68438e/kube-controller-manager/0.log
+cloudkumo-p0-43b366d28d42-control-plane/pods/kube-system_coredns-7d764666f9-vzp82_1397b576-8ae7-4b30-9309-a5879f5b9b2b/coredns/0.log
+cloudkumo-p0-43b366d28d42-control-plane/pods/kube-system_kube-apiserver-cloudkumo-p0-43b366d28d42-control-plane_6a32d8ba4897505c2e7c5b2f4393fcdd/kube-apiserver/0.log
+cloudkumo-p0-43b366d28d42-control-plane/pods/kube-system_etcd-cloudkumo-p0-43b366d28d42-control-plane_2c68755b84f58c25805f88eb4e85a03a/etcd/0.log
+cloudkumo-p0-43b366d28d42-control-plane/pods/kube-system_kube-scheduler-cloudkumo-p0-43b366d28d42-control-plane_9a6a3ce4d654075e2a65b6d748412766/kube-scheduler/0.log
+cloudkumo-p0-43b366d28d42-control-plane/pods/kube-system_kindnet-5tk48_f8e93bf6-4159-4f86-8fe5-5e431d1763de/kindnet-cni/0.log
+cloudkumo-p0-43b366d28d42-control-plane/pods/kube-system_kube-proxy-76n6t_5116a95e-1bb7-47f7-97f6-b8b5f7d62bf6/kube-proxy/0.log
+cloudkumo-p0-43b366d28d42-control-plane/inspect.json
+cloudkumo-p0-43b366d28d42-control-plane/alternatives.log
+cloudkumo-p0-43b366d28d42-control-plane/containers/kube-controller-manager-cloudkumo-p0-43b366d28d42-control-plane_kube-system_kube-controller-manager-59b10758009b2bfaf57901d5cdbf13c682ffa1ca169338b8d4e5525f9613647d.log
+cloudkumo-p0-43b366d28d42-control-plane/containers/kube-apiserver-cloudkumo-p0-43b366d28d42-control-plane_kube-system_kube-apiserver-71dbbaeba0aae3bdc182d8eb2aeea83d4f3fd90cec7cdc273ffa5eba964b24ae.log
+cloudkumo-p0-43b366d28d42-control-plane/containers/coredns-7d764666f9-5gnfs_kube-system_coredns-0e4709513ee29aaca48efab1591665317537affaea2a22c2ad3a2e9aef8c1408.log
+cloudkumo-p0-43b366d28d42-control-plane/containers/kube-scheduler-cloudkumo-p0-43b366d28d42-control-plane_kube-system_kube-scheduler-02ba6cf08653761a47dbb1785fd1a0dc53470513ee246933d2efad2405e990ee.log
+cloudkumo-p0-43b366d28d42-control-plane/containers/etcd-cloudkumo-p0-43b366d28d42-control-plane_kube-system_etcd-3078ebc179b040792e22d7380283b3b2c2cbe0a0c49d90fcc9b3b257fbc90200.log
+cloudkumo-p0-43b366d28d42-control-plane/containers/kindnet-5tk48_kube-system_kindnet-cni-91e27c8ee2f30f56b1bef1fc7b8d1be12b127112d54f6fa83b2e316e8a7707aa.log
+cloudkumo-p0-43b366d28d42-control-plane/containers/coredns-7d764666f9-vzp82_kube-system_coredns-bb67b7c6f3ae916a1325837c430938de4dc461a375860ebcadb679482a05ae4c.log
+cloudkumo-p0-43b366d28d42-control-plane/containers/kube-proxy-76n6t_kube-system_kube-proxy-2e963a17e2428b3b9318816ed14628f29b8ea2ed69895d6c99fbe09a9952584d.log
+kind-version.txt
+using docker due to KIND_EXPERIMENTAL_PROVIDER
+Deleting cluster "cloudkumo-p0-43b366d28d42" ...
+Deleted nodes: ["cloudkumo-p0-43b366d28d42-control-plane"]
+remaining exact-labeled containers: none
+exit=1

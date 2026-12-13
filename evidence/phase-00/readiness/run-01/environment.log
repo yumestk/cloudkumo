@@ -1,0 +1,69 @@
+2026-12-13T17:19:35+0800
+Darwin arm64
+cluster=cloudkumo-p0-38be22777405 docker_context=desktop-linux node_image=kindest/node:v1.35.0@sha256:452d707d4862f52530247495d180205e029056831160e22870e37e3f6c1ac31f
+29.5.3 arm64
+kind v0.31.0 go1.25.5 darwin/arm64
+Client Version: v1.34.1
+Kustomize Version: v5.7.1
+sha256:a7dbc319b1438115a207e11930dc4bb3e643dcb3ec0bdd694bb36cd8fad289ec ["busybox@sha256:a7dbc319b1438115a207e11930dc4bb3e643dcb3ec0bdd694bb36cd8fad289ec"] linux/arm64
+sha256:452d707d4862f52530247495d180205e029056831160e22870e37e3f6c1ac31f ["kindest/node@sha256:452d707d4862f52530247495d180205e029056831160e22870e37e3f6c1ac31f"] linux/arm64
+using docker due to KIND_EXPERIMENTAL_PROVIDER
+Creating cluster "cloudkumo-p0-38be22777405" ...
+ • Ensuring node image (kindest/node:v1.35.0) 🖼  ...
+ ✓ Ensuring node image (kindest/node:v1.35.0) 🖼
+ • Preparing nodes 📦   ...
+ ✓ Preparing nodes 📦 
+ • Writing configuration 📜  ...
+ ✓ Writing configuration 📜
+ • Starting control-plane 🕹️  ...
+ ✓ Starting control-plane 🕹️
+ • Installing CNI 🔌  ...
+ ✓ Installing CNI 🔌
+ • Installing StorageClass 💾  ...
+ ✓ Installing StorageClass 💾
+ • Waiting ≤ 2m30s for control-plane = Ready ⏳  ...
+ ✓ Waiting ≤ 2m30s for control-plane = Ready ⏳
+ • Ready after 18s 💚
+Set kubectl context to "kind-cloudkumo-p0-38be22777405"
+You can now use your cluster with:
+
+kubectl cluster-info --context kind-cloudkumo-p0-38be22777405 --kubeconfig <LAB_TMP>/kubeconfig
+
+Thanks for using kind! 😊
+using docker due to KIND_EXPERIMENTAL_PROVIDER
+Image: "busybox:1.37.0" with ID "sha256:a7dbc319b1438115a207e11930dc4bb3e643dcb3ec0bdd694bb36cd8fad289ec" not yet present on node "cloudkumo-p0-38be22777405-control-plane", loading...
+ERROR: failed to load image: command "docker exec --privileged -i cloudkumo-p0-38be22777405-control-plane ctr --namespace=k8s.io images import --all-platforms --digests --snapshotter=overlayfs -" failed with error: exit status 1
+
+Command Output: ctr: content digest sha256:66a6306db78bf2dbf3487f293aa8d6990d8e506fdffab9cc43fe422becf886e4: not found
+using docker due to KIND_EXPERIMENTAL_PROVIDER
+Exporting logs for cluster "cloudkumo-p0-38be22777405" to:
+<LAB_TMP>/kind-logs
+cloudkumo-p0-38be22777405-control-plane/images.log
+cloudkumo-p0-38be22777405-control-plane/journal.log
+cloudkumo-p0-38be22777405-control-plane/kubelet.log
+cloudkumo-p0-38be22777405-control-plane/containerd.log
+cloudkumo-p0-38be22777405-control-plane/kubernetes-version.txt
+cloudkumo-p0-38be22777405-control-plane/serial.log
+cloudkumo-p0-38be22777405-control-plane/pods/kube-system_coredns-7d764666f9-szbnn_52005e69-9d9e-4361-99a7-d44c4f272507/coredns/0.log
+cloudkumo-p0-38be22777405-control-plane/pods/kube-system_etcd-cloudkumo-p0-38be22777405-control-plane_05cd947d5cd6c6282dcbcb689a6fb8a0/etcd/0.log
+cloudkumo-p0-38be22777405-control-plane/pods/kube-system_kube-controller-manager-cloudkumo-p0-38be22777405-control-plane_f231b90010019712d06505b357e33e3a/kube-controller-manager/0.log
+cloudkumo-p0-38be22777405-control-plane/pods/kube-system_coredns-7d764666f9-cl6mc_bf2a5a5b-8867-4da1-a770-39b298f7cd75/coredns/0.log
+cloudkumo-p0-38be22777405-control-plane/pods/kube-system_kube-scheduler-cloudkumo-p0-38be22777405-control-plane_5bb5ec6827910fe1c2892552130a3c5c/kube-scheduler/0.log
+cloudkumo-p0-38be22777405-control-plane/pods/kube-system_kube-proxy-p8pcv_8170d862-4917-4edd-add5-b57285b7bff4/kube-proxy/0.log
+cloudkumo-p0-38be22777405-control-plane/pods/kube-system_kube-apiserver-cloudkumo-p0-38be22777405-control-plane_143f3c1be28ade03dcfab661df4c812f/kube-apiserver/0.log
+cloudkumo-p0-38be22777405-control-plane/pods/kube-system_kindnet-xlwhs_eab3bcd5-b75c-4a12-8986-379fe30af96c/kindnet-cni/0.log
+cloudkumo-p0-38be22777405-control-plane/inspect.json
+cloudkumo-p0-38be22777405-control-plane/alternatives.log
+cloudkumo-p0-38be22777405-control-plane/containers/kindnet-xlwhs_kube-system_kindnet-cni-9ff5423f689b4e942d84fa4d1cecb0d6269b68ce3153923bb9adce6179709820.log
+cloudkumo-p0-38be22777405-control-plane/containers/kube-apiserver-cloudkumo-p0-38be22777405-control-plane_kube-system_kube-apiserver-7d5e167acb92651954478803da380e4a6c85def8b1f071a86741e06bd5229e59.log
+cloudkumo-p0-38be22777405-control-plane/containers/kube-proxy-p8pcv_kube-system_kube-proxy-9daaf934dc674d989b729b416c956bb453b85adda28878c66d5eca16e8019d51.log
+cloudkumo-p0-38be22777405-control-plane/containers/etcd-cloudkumo-p0-38be22777405-control-plane_kube-system_etcd-8e7503aaf546b091f5ef1795e315bf302c365876aff4092472b61ec8046df518.log
+cloudkumo-p0-38be22777405-control-plane/containers/kube-scheduler-cloudkumo-p0-38be22777405-control-plane_kube-system_kube-scheduler-585c34edecbf25e4b072adb1e1020aa95090811aa86f1105864dd89bbd83109b.log
+cloudkumo-p0-38be22777405-control-plane/containers/kube-controller-manager-cloudkumo-p0-38be22777405-control-plane_kube-system_kube-controller-manager-ffa65559c3091e67b1694658a18455ddaacb0af549f51e90f6b91621a6dc590a.log
+docker-info.txt
+kind-version.txt
+using docker due to KIND_EXPERIMENTAL_PROVIDER
+Deleting cluster "cloudkumo-p0-38be22777405" ...
+Deleted nodes: ["cloudkumo-p0-38be22777405-control-plane"]
+remaining exact-labeled containers: none
+exit=1

@@ -1,0 +1,11 @@
+[
+  {
+    "action": "apply",
+    "start_utc": "2026-12-13T09:21:29.460264+00:00",
+    "acknowledged_utc": "2026-12-13T09:21:29.612555+00:00",
+    "start_s": 0.005,
+    "ack_s": 0.158,
+    "stdout": "pod/demo created\nservice/demo created\npod/observer created\n",
+    "stderr": ""
+  }
+]

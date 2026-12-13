@@ -1,0 +1,66 @@
+{
+  "apiVersion": "v1",
+  "items": [
+    {
+      "addressType": "IPv4",
+      "apiVersion": "discovery.k8s.io/v1",
+      "endpoints": [
+        {
+          "addresses": [
+            "10.244.0.7"
+          ],
+          "conditions": {
+            "ready": true,
+            "serving": true,
+            "terminating": false
+          },
+          "nodeName": "cloudkumo-p0-f7735165c52a-control-plane",
+          "targetRef": {
+            "kind": "Pod",
+            "name": "demo",
+            "namespace": "readiness-2",
+            "uid": "3499f840-06a2-42e2-928d-f2ec2ad72ddb"
+          }
+        }
+      ],
+      "kind": "EndpointSlice",
+      "metadata": {
+        "annotations": {
+          "endpoints.kubernetes.io/last-change-trigger-time": "2026-12-13T09:22:49Z"
+        },
+        "creationTimestamp": "2026-12-13T09:22:49Z",
+        "generateName": "demo-",
+        "generation": 2,
+        "labels": {
+          "endpointslice.kubernetes.io/managed-by": "endpointslice-controller.k8s.io",
+          "kubernetes.io/service-name": "demo"
+        },
+        "name": "demo-b5d27",
+        "namespace": "readiness-2",
+        "ownerReferences": [
+          {
+            "apiVersion": "v1",
+            "blockOwnerDeletion": true,
+            "controller": true,
+            "kind": "Service",
+            "name": "demo",
+            "uid": "e0b20600-a97a-4e34-9729-a4537a62543d"
+          }
+        ],
+        "resourceVersion": "536",
+        "uid": "8e5758d5-2df0-41be-bf13-7b574d749709"
+      },
+      "ports": [
+        {
+          "name": "",
+          "port": 8080,
+          "protocol": "TCP"
+        }
+      ]
+    }
+  ],
+  "kind": "List",
+  "metadata": {
+    "resourceVersion": ""
+  }
+}

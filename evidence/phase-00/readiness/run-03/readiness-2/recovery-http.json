@@ -1,0 +1,16 @@
+[
+  {
+    "target": "PodIP",
+    "at_s": 0.753,
+    "rc": 0,
+    "stdout": "body-ok\n",
+    "stderr": "Connecting to 10.244.0.7:8080 (10.244.0.7:8080)\nwriting to stdout\n-                    100% |********************************|     8  0:00:00 ETA\nwritten to stdout\n"
+  },
+  {
+    "target": "Service",
+    "at_s": 0.82,
+    "rc": 0,
+    "stdout": "body-ok\n",
+    "stderr": "Connecting to 10.96.123.54:8080 (10.96.123.54:8080)\nwriting to stdout\n-                    100% |********************************|     8  0:00:00 ETA\nwritten to stdout\n"
+  }
+]
