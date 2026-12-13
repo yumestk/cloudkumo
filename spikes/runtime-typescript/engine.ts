@@ -1,6 +1,6 @@
 import { initial, type Command, type Kind, type Scenario, type State, type Record, type Result, type Role } from "../../prototypes/web-readiness/src/contract.js";
 
-type Event = { at: number; id: number; kind: Kind; trigger: number };
+type Event = { at: number; id: number; kind: Kind; trigger: number; recorded: boolean };
 const priority: { [key in Kind]: number } = {
   pod_running: 0, readiness_fault: 1, readiness_restored: 1,
   readiness_probe: 2, endpoint_reconcile: 2, service_sync: 2, request_sample: 3,
@@ -13,6 +13,7 @@ class Run {
   count = 0;
   error?: string;
   done = false;
+  recordedRemaining: number;
   #id = 0;
   #nextAction = 0;
   #executed = new Set<number>();
@@ -24,11 +25,12 @@ class Run {
   #route = 0;
 
   constructor(readonly cfg: Scenario) {
+    this.recordedRemaining = cfg.actions.length;
     this.schedule(0, "pod_running");
   }
 
-  schedule(at: number, kind: Kind, trigger = 0) {
-    const event = { at, id: ++this.#id, kind, trigger };
+  schedule(at: number, kind: Kind, trigger = 0, recorded = false) {
+    const event = { at, id: ++this.#id, kind, trigger, recorded };
     const precedes = (other: Event) => at < other.at ||
       (at === other.at && priority[kind] < priority[other.kind]);
     const i = this.queue.findIndex(precedes);
@@ -103,8 +105,20 @@ class Run {
     if (!state.running || state.restarts || (state.success_streak && state.failure_streak) ||
       causes.some(ref => !this.#executed.has(ref.id))) throw Error("模型状态或因果引用不满足不变量");
     this.#executed.add(event.id);
+    if (event.recorded) this.recordedRemaining--;
     record.after = { ...state };
     return record;
+  }
+
+  stopAtBoundary(): boolean {
+    if (!this.queue.length || this.queue[0].at > this.cfg.horizon_ms) {
+      this.done = true;
+      if (this.#nextAction < this.cfg.actions.length) this.error = "录制动作的游标超出场景终点";
+    } else if (this.count >= this.cfg.budget) {
+      this.done = true;
+      this.error = "事件预算耗尽";
+    }
+    return this.done;
   }
 
   advance(count: number): Record[] {
@@ -112,19 +126,14 @@ class Run {
     for (let i = 0; i < count && !this.done; i++) {
       let action = this.cfg.actions[this.#nextAction];
       while (action && action.after === this.count) {
-        this.schedule(this.time, action.kind);
+        this.schedule(this.time, action.kind, 0, this.recordedRemaining > 0);
         action = this.cfg.actions[++this.#nextAction];
       }
-      if (!this.queue.length || this.queue[0].at > this.cfg.horizon_ms) {
-        this.done = true;
-        if (action) this.error = "录制动作的游标超出场景终点";
-      } else if (this.count >= this.cfg.budget) {
-        this.done = true;
-        this.error = "事件预算耗尽";
-      } else {
-        out.push(this.take());
-      }
+      if (this.stopAtBoundary()) break;
+      out.push(this.take());
     }
+    // A recorded action at this cursor may still add an event at the current time.
+    if (!this.done && this.cfg.actions[this.#nextAction]?.after !== this.count) this.stopAtBoundary();
     return out;
   }
 
@@ -140,7 +149,7 @@ export function dispatch(command: Command): Result {
   if (!run) throw Error("请先开启实验");
   if (command.op === "act") {
     if (run.done || run.count >= run.cfg.budget) throw Error("本轮已经结束，请重置");
-    if ((run.cfg.actions.at(-1)?.after ?? 0) > run.count) throw Error("请先重放已录制的动作");
+    if (run.recordedRemaining) throw Error("请先重放已录制的动作");
     if (run.cfg.actions.length >= 128) throw Error("本轮动作已达上限");
     run.cfg.actions.push({ after: run.count, kind: command.kind });
   }

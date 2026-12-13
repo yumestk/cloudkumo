@@ -1,0 +1,16 @@
+{
+  "chrome": "158.0.8127.109",
+  "pageState": "载入引擎",
+  "failedResources": [
+    {
+      "path": "/prototypes/web-readiness/src/app.js",
+      "status": 404
+    },
+    {
+      "path": "/lab.css",
+      "status": 404
+    }
+  ],
+  "dataClone": "DataCloneError",
+  "nextValid": "Worker 已关闭或仍在处理上一条命令"
+}

@@ -39,7 +39,13 @@ export class Client {
       const id = ++this.#id;
       this.#pending = { id, start: performance.now(), resolve, reject,
         timer: window.setTimeout(() => this.close("Worker 响应超时"), 20000) };
-      this.#worker.postMessage({ id, command });
+      try {
+        this.#worker.postMessage({ id, command });
+      } catch (error) {
+        clearTimeout(this.#pending.timer);
+        this.#pending = undefined;
+        reject(error);
+      }
     });
   }
 

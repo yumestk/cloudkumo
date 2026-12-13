@@ -1,0 +1,27 @@
+{
+  "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.4 Safari/605.1.15",
+  "timestamp": "2026-12-13T11:22:45.286Z",
+  "flags": [
+    "save"
+  ],
+  "reliability": {
+    "rapidPausePairs": 12,
+    "singleSteps": 22,
+    "mixedReloadAndChurn": {
+      "created": 88,
+      "terminated": 87,
+      "unexpected": 0
+    },
+    "reload": true,
+    "parameterEditDuringRun": true,
+    "offline": "see Chrome driver",
+    "nestedStaticMount": true,
+    "delayedDeliveryRejected": true,
+    "cloneErrorRecovery": true,
+    "importDuringReset": true,
+    "invalidImport": true,
+    "validImportAndBudgetRecovery": true,
+    "evidenceBeforePrediction": "hidden"
+  },
+  "passed": true
+}

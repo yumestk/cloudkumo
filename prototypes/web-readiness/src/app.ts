@@ -34,8 +34,8 @@ const names: RecordKindNames = {
 type RecordKindNames = { [kind in Record["kind"]]: string };
 const reasons: { [key: string]: string } = {
   pod_running: "容器已启动，Service 尚无可选路由。",
-  readiness_fault: "/ready 开始返回失败，业务路径仍由同一容器提供。",
-  readiness_restored: "/ready 恢复成功，等待下一次探针观测。",
+  readiness_fault: "将 /ready 的模拟响应设为失败，直连可达性仍由容器运行状态决定。",
+  readiness_restored: "将 /ready 的模拟响应设为成功，等待下一次探针观测。",
   probe_success: "探针成功，连续失败计数归零。达到成功阈值时发布 Pod Ready。",
   probe_failure: "探针失败，连续成功计数归零。达到失败阈值时撤销 Pod Ready。",
   endpoint_reconcile: "控制器读取此刻最新的 Pod Ready，并协调 EndpointSlice 条件。",
@@ -174,6 +174,7 @@ async function send(command: Command) {
     return !answer.error;
   } catch (error) {
     if (active !== generation) return false;
+    if (command.op === "init") ended = true;
     text("error", error instanceof Error ? error.message : String(error));
     pause();
     return false;
@@ -301,7 +302,7 @@ get<HTMLInputElement>("import").onchange = async event => {
     if (request === importSequence) input.value = "";
   }
 };
-void fetch("/evidence/phase-01a/kind/summary.json").then(response => {
+void fetch("./evidence/phase-01a/kind/summary.json").then(response => {
   if (response.ok) {
     text("extended", "Phase 1A 另按实际探针响应序列采集了单次失败、快速恢复与交替故障。");
     get("kind-link").hidden = false;

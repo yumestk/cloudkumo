@@ -1,0 +1,33 @@
+{
+  "scenario": {
+    "format": 1,
+    "model": "readiness/v2",
+    "seed": 42,
+    "horizon_ms": 1,
+    "period_ms": 1,
+    "jitter_ms": 0,
+    "failure_threshold": 2,
+    "success_threshold": 1,
+    "slice_delay_ms": 1,
+    "route_delay_ms": 1,
+    "budget": 4096,
+    "actions": []
+  },
+  "result": [
+    {
+      "count": 4,
+      "committed": 4,
+      "time": 1,
+      "done": false,
+      "acceptsAction": true
+    },
+    {
+      "count": 128,
+      "committed": 4,
+      "time": 1,
+      "done": true,
+      "acceptsAction": false,
+      "error": "本轮已经结束，请重置"
+    }
+  ]
+}

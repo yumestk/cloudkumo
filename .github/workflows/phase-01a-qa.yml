@@ -1,0 +1,38 @@
+name: Phase 1A QA candidate
+on:
+  push:
+    branches: [codex/phase-01a-qa]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  prototype:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: prototypes/web-readiness
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22.22.2'
+      - uses: actions/setup-go@v6
+        with:
+          go-version: '1.27.1'
+          cache: false
+      - run: npm ci --no-audit --no-fund
+      - run: npm run typecheck
+      - run: npm run build
+      - run: npm run test:model
+      - run: npm run test:static
+      - name: Install matching Chromium and run scoped browser QA
+        run: |
+          npx --no-install playwright-core install --with-deps chromium
+          python3 tests/qa-server.py 4187 dist > "${RUNNER_TEMP}/cloudkumo-qa-server.log" 2>&1 &
+          server=$!
+          trap 'kill "$server" 2>/dev/null || true' EXIT
+          curl --retry 6 --retry-connrefused --fail --silent --show-error http://127.0.0.1:4187/qa/ >/dev/null
+          npm run test:browser -- http://127.0.0.1:4187/qa/ "${RUNNER_TEMP}/cloudkumo-browser-qa.json"

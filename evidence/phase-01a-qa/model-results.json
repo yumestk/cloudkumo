@@ -1,0 +1,27 @@
+{
+  "engine": "TypeScript",
+  "seeds": [
+    0,
+    1,
+    42,
+    442376230,
+    1831565813,
+    12648430,
+    2147483648,
+    4294967295
+  ],
+  "compared": 1440,
+  "referenceEvents": 49562,
+  "coverage": {
+    "abort": 404,
+    "unreachable": 875,
+    "delayedRead": 6158,
+    "blockedService": 3903,
+    "blockedAfterSync": 859,
+    "liveReplay": 119,
+    "recordedAfterLastAutomaticEvent": 10
+  },
+  "boundaryChecks": true,
+  "replayGuard": true,
+  "terminalStatus": true
+}

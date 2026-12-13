@@ -217,7 +217,7 @@ async function uiSmoke(engine: Runtime) {
   const frame = document.createElement("iframe");
   frame.title = "本机原型验证";
   frame.style.cssText = "position:absolute;width:1px;height:1px;left:-2000px";
-  frame.src = `/?engine=${engine}`;
+  frame.src = `./?engine=${engine}`;
   const loaded = new Promise<void>(resolve => frame.addEventListener("load", () => resolve(), { once: true }));
   document.body.append(frame);
   try {

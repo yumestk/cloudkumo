@@ -1,8 +1,8 @@
 # ADR 0002 — 首个教学场景的浏览器运行形态
 
-**Proposed · 2026-12-13 · 待项目负责人批准。** 保留 [ADR 0001](0001-phase-00-engine-candidate.md) 的原始候选记录。
+**Accepted · 2026-12-13 · 项目负责人已批准运行架构。** 保留 [ADR 0001](0001-phase-00-engine-candidate.md) 的原始候选记录。
 
-推荐 TypeScript + Dedicated Web Worker 作为下一阶段唯一正式引擎候选。沿用离散事件、显式状态转换、可验证因果与配置重放契约。Kind 独立基准和教学边界继续作为语义验收依据。Phase 1A 的 Go/WASM 保留为对照 Spike。
+批准 TypeScript + Dedicated Web Worker 作为唯一正式模拟引擎的运行架构。沿用离散事件、显式状态转换、可验证因果与配置重放契约。Kind 独立基准和教学边界继续作为语义验收依据。Phase 1A 的 Go/WASM 保留为对照 Spike。批准范围仅为运行架构。Phase 1B 的开工和产品发布须单独获得负责人批准；人工学习体验仍待验收。
 
 依据按优先级排列：
 

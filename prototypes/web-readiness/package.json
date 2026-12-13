@@ -5,6 +5,10 @@
   "type": "module",
   "scripts": {
     "build": "bash build.sh",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test:model": "node tests/model-qa.mjs",
+    "test:static": "node tests/static-qa.mjs",
+    "test:browser": "node tests/browser-qa.mjs",
     "start": "npm run build && python3 -m http.server 4173 --bind 127.0.0.1 --directory dist"
   },
   "devDependencies": {
