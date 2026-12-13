@@ -1,0 +1,910 @@
+{
+  "timestamp": "2026-12-13T10:04:27.186Z",
+  "user_agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.4 Safari/605.1.15",
+  "browser_visibility": "visible",
+  "logical_cpus": 8,
+  "contract": "readiness/v2",
+  "ui_smoke": {
+    "ts": {
+      "paused": true,
+      "reset_empty": true,
+      "initial_cause": true,
+      "pause_observed_ms": 0,
+      "reset_observed_ms": 23
+    },
+    "go": {
+      "paused": true,
+      "reset_empty": true,
+      "initial_cause": true,
+      "pause_observed_ms": 0,
+      "reset_observed_ms": 62
+    }
+  },
+  "start_ms": {
+    "ts": [
+      19,
+      6,
+      5,
+      6,
+      5.000000000000114,
+      6,
+      6
+    ],
+    "go": [
+      48,
+      29,
+      25,
+      27,
+      23.999999999999886,
+      31,
+      30
+    ]
+  },
+  "measurements": {
+    "ts": {
+      "reset": [
+        {
+          "rtt": 6,
+          "compute": 0,
+          "bytes": 212
+        },
+        {
+          "rtt": 0,
+          "compute": 0,
+          "bytes": 212
+        },
+        {
+          "rtt": 0,
+          "compute": 0,
+          "bytes": 212
+        },
+        {
+          "rtt": 0,
+          "compute": 0,
+          "bytes": 212
+        },
+        {
+          "rtt": 0,
+          "compute": 0,
+          "bytes": 212
+        },
+        {
+          "rtt": 0,
+          "compute": 0,
+          "bytes": 212
+        },
+        {
+          "rtt": 0,
+          "compute": 0,
+          "bytes": 212
+        }
+      ],
+      "step": [
+        {
+          "rtt": 0,
+          "compute": 1,
+          "bytes": 625
+        },
+        {
+          "rtt": 0,
+          "compute": 0,
+          "bytes": 625
+        },
+        {
+          "rtt": 0,
+          "compute": 0,
+          "bytes": 625
+        },
+        {
+          "rtt": 0,
+          "compute": 0,
+          "bytes": 625
+        },
+        {
+          "rtt": 0,
+          "compute": 0,
+          "bytes": 625
+        },
+        {
+          "rtt": 0,
+          "compute": 0,
+          "bytes": 625
+        },
+        {
+          "rtt": 0,
+          "compute": 0,
+          "bytes": 625
+        }
+      ],
+      "batch64": [
+        {
+          "rtt": 0,
+          "compute": 0,
+          "bytes": 32311
+        },
+        {
+          "rtt": 0,
+          "compute": 0,
+          "bytes": 32580
+        },
+        {
+          "rtt": 1,
+          "compute": 0,
+          "bytes": 32723
+        },
+        {
+          "rtt": 0,
+          "compute": 0,
+          "bytes": 32723
+        },
+        {
+          "rtt": 0,
+          "compute": 0,
+          "bytes": 32723
+        },
+        {
+          "rtt": 0,
+          "compute": 0,
+          "bytes": 32723
+        },
+        {
+          "rtt": 0,
+          "compute": 0,
+          "bytes": 32723
+        },
+        {
+          "rtt": 0,
+          "compute": 0,
+          "bytes": 32723
+        },
+        {
+          "rtt": 0,
+          "compute": 0,
+          "bytes": 32311
+        },
+        {
+          "rtt": 0,
+          "compute": 0,
+          "bytes": 32580
+        },
+        {
+          "rtt": 1,
+          "compute": 0,
+          "bytes": 32723
+        },
+        {
+          "rtt": 0,
+          "compute": 0,
+          "bytes": 32723
+        },
+        {
+          "rtt": 0,
+          "compute": 0,
+          "bytes": 32723
+        },
+        {
+          "rtt": 0,
+          "compute": 0,
+          "bytes": 32723
+        },
+        {
+          "rtt": 0,
+          "compute": 0,
+          "bytes": 32723
+        },
+        {
+          "rtt": 0,
+          "compute": 0,
+          "bytes": 32723
+        },
+        {
+          "rtt": 0,
+          "compute": 0,
+          "bytes": 32311
+        },
+        {
+          "rtt": 0,
+          "compute": 0,
+          "bytes": 32580
+        },
+        {
+          "rtt": 0,
+          "compute": 0,
+          "bytes": 32723
+        },
+        {
+          "rtt": 1,
+          "compute": 0,
+          "bytes": 32723
+        },
+        {
+          "rtt": 0,
+          "compute": 0,
+          "bytes": 32723
+        },
+        {
+          "rtt": 0,
+          "compute": 0,
+          "bytes": 32723
+        },
+        {
+          "rtt": 0,
+          "compute": 0,
+          "bytes": 32723
+        },
+        {
+          "rtt": 0,
+          "compute": 0,
+          "bytes": 32723
+        },
+        {
+          "rtt": 0,
+          "compute": 1,
+          "bytes": 32311
+        },
+        {
+          "rtt": 0,
+          "compute": 0,
+          "bytes": 32580
+        },
+        {
+          "rtt": 0,
+          "compute": 0,
+          "bytes": 32723
+        },
+        {
+          "rtt": 1.0000000000002274,
+          "compute": 0,
+          "bytes": 32723
+        },
+        {
+          "rtt": 0,
+          "compute": 0,
+          "bytes": 32723
+        },
+        {
+          "rtt": 0,
+          "compute": 0,
+          "bytes": 32723
+        },
+        {
+          "rtt": 0,
+          "compute": 0,
+          "bytes": 32723
+        },
+        {
+          "rtt": 0.9999999999997726,
+          "compute": 0,
+          "bytes": 32723
+        },
+        {
+          "rtt": 0,
+          "compute": 0,
+          "bytes": 32311
+        },
+        {
+          "rtt": 1,
+          "compute": 0,
+          "bytes": 32580
+        },
+        {
+          "rtt": 0,
+          "compute": 0,
+          "bytes": 32723
+        },
+        {
+          "rtt": 0,
+          "compute": 0,
+          "bytes": 32723
+        },
+        {
+          "rtt": 0,
+          "compute": 0,
+          "bytes": 32723
+        },
+        {
+          "rtt": 0,
+          "compute": 0,
+          "bytes": 32723
+        },
+        {
+          "rtt": 0,
+          "compute": 0,
+          "bytes": 32723
+        },
+        {
+          "rtt": 1,
+          "compute": 0,
+          "bytes": 32723
+        },
+        {
+          "rtt": 0,
+          "compute": 0,
+          "bytes": 32311
+        },
+        {
+          "rtt": 0,
+          "compute": 0,
+          "bytes": 32580
+        },
+        {
+          "rtt": 1,
+          "compute": 0,
+          "bytes": 32723
+        },
+        {
+          "rtt": 0,
+          "compute": 0,
+          "bytes": 32723
+        },
+        {
+          "rtt": 0,
+          "compute": 0,
+          "bytes": 32723
+        },
+        {
+          "rtt": 0,
+          "compute": 0,
+          "bytes": 32723
+        },
+        {
+          "rtt": 0,
+          "compute": 0,
+          "bytes": 32723
+        },
+        {
+          "rtt": 0,
+          "compute": 0,
+          "bytes": 32723
+        },
+        {
+          "rtt": 0,
+          "compute": 0,
+          "bytes": 32311
+        },
+        {
+          "rtt": 0,
+          "compute": 0,
+          "bytes": 32580
+        },
+        {
+          "rtt": 1,
+          "compute": 0,
+          "bytes": 32723
+        },
+        {
+          "rtt": 0,
+          "compute": 0,
+          "bytes": 32723
+        },
+        {
+          "rtt": 0,
+          "compute": 0,
+          "bytes": 32723
+        },
+        {
+          "rtt": 0,
+          "compute": 0,
+          "bytes": 32723
+        },
+        {
+          "rtt": 1,
+          "compute": 0,
+          "bytes": 32723
+        },
+        {
+          "rtt": 0,
+          "compute": 0,
+          "bytes": 32723
+        }
+      ],
+      "cancellation_ms": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "heartbeat_gaps_ms": [
+        16,
+        17,
+        16,
+        16,
+        16,
+        16,
+        17,
+        20,
+        20,
+        20,
+        21,
+        19,
+        20
+      ],
+      "frame_gaps_ms": [
+        0,
+        12,
+        17,
+        16,
+        17,
+        17,
+        16,
+        17,
+        18,
+        15,
+        17,
+        17,
+        16,
+        17,
+        17
+      ]
+    },
+    "go": {
+      "reset": [
+        {
+          "rtt": 33,
+          "compute": 4,
+          "bytes": 212
+        },
+        {
+          "rtt": 0,
+          "compute": 0,
+          "bytes": 212
+        },
+        {
+          "rtt": 0,
+          "compute": 0,
+          "bytes": 212
+        },
+        {
+          "rtt": 0,
+          "compute": 0,
+          "bytes": 212
+        },
+        {
+          "rtt": 0,
+          "compute": 0,
+          "bytes": 212
+        },
+        {
+          "rtt": 0,
+          "compute": 0,
+          "bytes": 212
+        },
+        {
+          "rtt": 0,
+          "compute": 0,
+          "bytes": 212
+        }
+      ],
+      "step": [
+        {
+          "rtt": 1,
+          "compute": 1,
+          "bytes": 625
+        },
+        {
+          "rtt": 0.9999999999997726,
+          "compute": 0,
+          "bytes": 625
+        },
+        {
+          "rtt": 0,
+          "compute": 0,
+          "bytes": 625
+        },
+        {
+          "rtt": 0,
+          "compute": 0,
+          "bytes": 625
+        },
+        {
+          "rtt": 1,
+          "compute": 0,
+          "bytes": 625
+        },
+        {
+          "rtt": 0,
+          "compute": 0,
+          "bytes": 625
+        },
+        {
+          "rtt": 0,
+          "compute": 0,
+          "bytes": 625
+        }
+      ],
+      "batch64": [
+        {
+          "rtt": 2,
+          "compute": 2.000000000000007,
+          "bytes": 32311
+        },
+        {
+          "rtt": 1,
+          "compute": 0.9999999999999929,
+          "bytes": 32580
+        },
+        {
+          "rtt": 1,
+          "compute": 1,
+          "bytes": 32723
+        },
+        {
+          "rtt": 1,
+          "compute": 1,
+          "bytes": 32723
+        },
+        {
+          "rtt": 2,
+          "compute": 2,
+          "bytes": 32723
+        },
+        {
+          "rtt": 2,
+          "compute": 2,
+          "bytes": 32723
+        },
+        {
+          "rtt": 1,
+          "compute": 1,
+          "bytes": 32723
+        },
+        {
+          "rtt": 2,
+          "compute": 2,
+          "bytes": 32723
+        },
+        {
+          "rtt": 0,
+          "compute": 0,
+          "bytes": 32311
+        },
+        {
+          "rtt": 1.0000000000002274,
+          "compute": 1,
+          "bytes": 32580
+        },
+        {
+          "rtt": 0.9999999999997726,
+          "compute": 0,
+          "bytes": 32723
+        },
+        {
+          "rtt": 0,
+          "compute": 0,
+          "bytes": 32723
+        },
+        {
+          "rtt": 1.0000000000002274,
+          "compute": 1,
+          "bytes": 32723
+        },
+        {
+          "rtt": 0,
+          "compute": 0,
+          "bytes": 32723
+        },
+        {
+          "rtt": 0.9999999999997726,
+          "compute": 1.0000000000000142,
+          "bytes": 32723
+        },
+        {
+          "rtt": 0,
+          "compute": 0,
+          "bytes": 32723
+        },
+        {
+          "rtt": 1,
+          "compute": 0,
+          "bytes": 32311
+        },
+        {
+          "rtt": 0,
+          "compute": 0,
+          "bytes": 32580
+        },
+        {
+          "rtt": 1,
+          "compute": 0,
+          "bytes": 32723
+        },
+        {
+          "rtt": 0,
+          "compute": 0,
+          "bytes": 32723
+        },
+        {
+          "rtt": 1,
+          "compute": 1,
+          "bytes": 32723
+        },
+        {
+          "rtt": 0,
+          "compute": 0,
+          "bytes": 32723
+        },
+        {
+          "rtt": 1,
+          "compute": 1,
+          "bytes": 32723
+        },
+        {
+          "rtt": 0,
+          "compute": 0,
+          "bytes": 32723
+        },
+        {
+          "rtt": 1,
+          "compute": 1,
+          "bytes": 32311
+        },
+        {
+          "rtt": 0,
+          "compute": 0,
+          "bytes": 32580
+        },
+        {
+          "rtt": 1,
+          "compute": 1,
+          "bytes": 32723
+        },
+        {
+          "rtt": 0,
+          "compute": 0,
+          "bytes": 32723
+        },
+        {
+          "rtt": 5,
+          "compute": 5,
+          "bytes": 32723
+        },
+        {
+          "rtt": 0,
+          "compute": 0,
+          "bytes": 32723
+        },
+        {
+          "rtt": 0,
+          "compute": 0,
+          "bytes": 32723
+        },
+        {
+          "rtt": 1,
+          "compute": 1,
+          "bytes": 32723
+        },
+        {
+          "rtt": 0,
+          "compute": 0,
+          "bytes": 32311
+        },
+        {
+          "rtt": 0,
+          "compute": 0,
+          "bytes": 32580
+        },
+        {
+          "rtt": 1,
+          "compute": 1,
+          "bytes": 32723
+        },
+        {
+          "rtt": 0,
+          "compute": 0,
+          "bytes": 32723
+        },
+        {
+          "rtt": 1,
+          "compute": 0,
+          "bytes": 32723
+        },
+        {
+          "rtt": 0,
+          "compute": 0,
+          "bytes": 32723
+        },
+        {
+          "rtt": 0,
+          "compute": 0,
+          "bytes": 32723
+        },
+        {
+          "rtt": 1,
+          "compute": 1,
+          "bytes": 32723
+        },
+        {
+          "rtt": 0,
+          "compute": 0,
+          "bytes": 32311
+        },
+        {
+          "rtt": 1,
+          "compute": 1,
+          "bytes": 32580
+        },
+        {
+          "rtt": 0,
+          "compute": 0,
+          "bytes": 32723
+        },
+        {
+          "rtt": 1,
+          "compute": 0,
+          "bytes": 32723
+        },
+        {
+          "rtt": 0,
+          "compute": 0,
+          "bytes": 32723
+        },
+        {
+          "rtt": 0,
+          "compute": 0,
+          "bytes": 32723
+        },
+        {
+          "rtt": 1,
+          "compute": 1,
+          "bytes": 32723
+        },
+        {
+          "rtt": 0,
+          "compute": 0,
+          "bytes": 32723
+        },
+        {
+          "rtt": 0.9999999999997726,
+          "compute": 1,
+          "bytes": 32311
+        },
+        {
+          "rtt": 0,
+          "compute": 0,
+          "bytes": 32580
+        },
+        {
+          "rtt": 1.0000000000002274,
+          "compute": 0,
+          "bytes": 32723
+        },
+        {
+          "rtt": 0,
+          "compute": 0,
+          "bytes": 32723
+        },
+        {
+          "rtt": 0,
+          "compute": 0,
+          "bytes": 32723
+        },
+        {
+          "rtt": 0.9999999999997726,
+          "compute": 1,
+          "bytes": 32723
+        },
+        {
+          "rtt": 0,
+          "compute": 0,
+          "bytes": 32723
+        },
+        {
+          "rtt": 1.0000000000002274,
+          "compute": 0,
+          "bytes": 32723
+        }
+      ],
+      "cancellation_ms": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "heartbeat_gaps_ms": [
+        16,
+        17,
+        16,
+        16,
+        16,
+        16.000000000000227,
+        18,
+        19.999999999999773,
+        20,
+        20,
+        20,
+        20,
+        21.000000000000227,
+        18.999999999999773,
+        20,
+        20,
+        20,
+        21,
+        19.000000000000227,
+        20,
+        19.999999999999773,
+        20
+      ],
+      "frame_gaps_ms": [
+        2,
+        17,
+        16,
+        17,
+        17,
+        17,
+        16,
+        17,
+        16,
+        17,
+        17,
+        17,
+        16,
+        17,
+        17,
+        16,
+        16,
+        18,
+        16,
+        17,
+        17,
+        16,
+        17,
+        17,
+        16,
+        16
+      ]
+    }
+  },
+  "parity": true,
+  "validated_cases": [
+    "vector-1",
+    "vector-2",
+    "vector-3",
+    "vector-4",
+    "vector-5",
+    "FS",
+    "FFS",
+    "FFSSFFS"
+  ],
+  "pulse_projection": {
+    "FS": {
+      "transitions": [],
+      "probes": "FS"
+    },
+    "FFS": {
+      "transitions": [
+        false,
+        true
+      ],
+      "probes": "FFS"
+    },
+    "FFSSFFS": {
+      "transitions": [
+        false,
+        true,
+        false,
+        true
+      ],
+      "probes": "FFSSFFS"
+    }
+  },
+  "checks": [
+    "causal DAG",
+    "state continuity",
+    "single vs batch",
+    "replay",
+    "live input",
+    "initial attribution",
+    "invalid input",
+    "budget exhaust",
+    "unreachable replay",
+    "pause",
+    "cancel in-flight",
+    "reset isolation"
+  ]
+}

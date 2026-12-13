@@ -1,0 +1,360 @@
+{
+  "apiVersion": "v1",
+  "items": [
+    {
+      "apiVersion": "v1",
+      "count": 1,
+      "eventTime": null,
+      "firstTimestamp": "2026-12-13T09:48:34Z",
+      "involvedObject": {
+        "apiVersion": "v1",
+        "kind": "Pod",
+        "name": "demo",
+        "namespace": "readiness-p1a-1",
+        "resourceVersion": "443",
+        "uid": "bd01eb23-cd02-4fe7-93d3-077a67929734"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-12-13T09:48:34Z",
+      "message": "Successfully assigned readiness-p1a-1/demo to cloudkumo-p1a-88a5997f9da7-control-plane",
+      "metadata": {
+        "creationTimestamp": "2026-12-13T09:48:34Z",
+        "name": "demo.18f0c73c97bd3101",
+        "namespace": "readiness-p1a-1",
+        "resourceVersion": "445",
+        "uid": "8fe81179-2d66-4d7d-8b56-0ff52cab3018"
+      },
+      "reason": "Scheduled",
+      "reportingComponent": "default-scheduler",
+      "reportingInstance": "",
+      "source": {
+        "component": "default-scheduler"
+      },
+      "type": "Normal"
+    },
+    {
+      "apiVersion": "v1",
+      "count": 1,
+      "eventTime": null,
+      "firstTimestamp": "2026-12-13T09:48:34Z",
+      "involvedObject": {
+        "apiVersion": "v1",
+        "fieldPath": "spec.containers{web}",
+        "kind": "Pod",
+        "name": "demo",
+        "namespace": "readiness-p1a-1",
+        "resourceVersion": "444",
+        "uid": "bd01eb23-cd02-4fe7-93d3-077a67929734"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-12-13T09:48:34Z",
+      "message": "Container image \"busybox:1.37.0\" already present on machine and can be accessed by the pod",
+      "metadata": {
+        "creationTimestamp": "2026-12-13T09:48:34Z",
+        "name": "demo.18f0c73cae2e4ac6",
+        "namespace": "readiness-p1a-1",
+        "resourceVersion": "462",
+        "uid": "03b435d1-db31-4782-985e-90b2e8560ec7"
+      },
+      "reason": "Pulled",
+      "reportingComponent": "kubelet",
+      "reportingInstance": "cloudkumo-p1a-88a5997f9da7-control-plane",
+      "source": {
+        "component": "kubelet",
+        "host": "cloudkumo-p1a-88a5997f9da7-control-plane"
+      },
+      "type": "Normal"
+    },
+    {
+      "apiVersion": "v1",
+      "count": 1,
+      "eventTime": null,
+      "firstTimestamp": "2026-12-13T09:48:34Z",
+      "involvedObject": {
+        "apiVersion": "v1",
+        "fieldPath": "spec.containers{web}",
+        "kind": "Pod",
+        "name": "demo",
+        "namespace": "readiness-p1a-1",
+        "resourceVersion": "444",
+        "uid": "bd01eb23-cd02-4fe7-93d3-077a67929734"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-12-13T09:48:34Z",
+      "message": "Container created",
+      "metadata": {
+        "creationTimestamp": "2026-12-13T09:48:34Z",
+        "name": "demo.18f0c73caea6cdaf",
+        "namespace": "readiness-p1a-1",
+        "resourceVersion": "464",
+        "uid": "fb550225-a9dd-4c53-923c-ece0a53baf3f"
+      },
+      "reason": "Created",
+      "reportingComponent": "kubelet",
+      "reportingInstance": "cloudkumo-p1a-88a5997f9da7-control-plane",
+      "source": {
+        "component": "kubelet",
+        "host": "cloudkumo-p1a-88a5997f9da7-control-plane"
+      },
+      "type": "Normal"
+    },
+    {
+      "apiVersion": "v1",
+      "count": 1,
+      "eventTime": null,
+      "firstTimestamp": "2026-12-13T09:48:34Z",
+      "involvedObject": {
+        "apiVersion": "v1",
+        "fieldPath": "spec.containers{web}",
+        "kind": "Pod",
+        "name": "demo",
+        "namespace": "readiness-p1a-1",
+        "resourceVersion": "444",
+        "uid": "bd01eb23-cd02-4fe7-93d3-077a67929734"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-12-13T09:48:34Z",
+      "message": "Container started",
+      "metadata": {
+        "creationTimestamp": "2026-12-13T09:48:34Z",
+        "name": "demo.18f0c73cb1e218a1",
+        "namespace": "readiness-p1a-1",
+        "resourceVersion": "466",
+        "uid": "d5488142-ac67-4cda-ab6c-3914ce576baf"
+      },
+      "reason": "Started",
+      "reportingComponent": "kubelet",
+      "reportingInstance": "cloudkumo-p1a-88a5997f9da7-control-plane",
+      "source": {
+        "component": "kubelet",
+        "host": "cloudkumo-p1a-88a5997f9da7-control-plane"
+      },
+      "type": "Normal"
+    },
+    {
+      "apiVersion": "v1",
+      "count": 1,
+      "eventTime": null,
+      "firstTimestamp": "2026-12-13T09:48:36Z",
+      "involvedObject": {
+        "apiVersion": "v1",
+        "kind": "Pod",
+        "name": "demo",
+        "namespace": "readiness-p1a-1"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-12-13T09:48:36Z",
+      "message": "Cancelling deletion of Pod readiness-p1a-1/demo",
+      "metadata": {
+        "creationTimestamp": "2026-12-13T09:48:36Z",
+        "name": "demo.18f0c73d0365c13d",
+        "namespace": "readiness-p1a-1",
+        "resourceVersion": "495",
+        "uid": "8ea37209-053f-49c5-8b31-dc8e75a77b2f"
+      },
+      "reason": "TaintManagerEviction",
+      "reportingComponent": "taint-eviction-controller",
+      "reportingInstance": "",
+      "source": {
+        "component": "taint-eviction-controller"
+      },
+      "type": "Normal"
+    },
+    {
+      "apiVersion": "v1",
+      "count": 7,
+      "eventTime": null,
+      "firstTimestamp": "2026-12-13T09:48:37Z",
+      "involvedObject": {
+        "apiVersion": "v1",
+        "fieldPath": "spec.containers{web}",
+        "kind": "Pod",
+        "name": "demo",
+        "namespace": "readiness-p1a-1",
+        "resourceVersion": "444",
+        "uid": "bd01eb23-cd02-4fe7-93d3-077a67929734"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-12-13T09:48:53Z",
+      "message": "Readiness probe failed: HTTP probe failed with statuscode: 503",
+      "metadata": {
+        "creationTimestamp": "2026-12-13T09:48:37Z",
+        "name": "demo.18f0c73d4815a962",
+        "namespace": "readiness-p1a-1",
+        "resourceVersion": "536",
+        "uid": "5969d240-ba59-4b98-bfc6-a26b06279846"
+      },
+      "reason": "Unhealthy",
+      "reportingComponent": "kubelet",
+      "reportingInstance": "cloudkumo-p1a-88a5997f9da7-control-plane",
+      "source": {
+        "component": "kubelet",
+        "host": "cloudkumo-p1a-88a5997f9da7-control-plane"
+      },
+      "type": "Warning"
+    },
+    {
+      "apiVersion": "v1",
+      "count": 1,
+      "eventTime": null,
+      "firstTimestamp": "2026-12-13T09:48:34Z",
+      "involvedObject": {
+        "apiVersion": "v1",
+        "kind": "Pod",
+        "name": "observer",
+        "namespace": "readiness-p1a-1",
+        "resourceVersion": "451",
+        "uid": "0e14c73f-02c9-47d3-b84f-284488281784"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-12-13T09:48:34Z",
+      "message": "Successfully assigned readiness-p1a-1/observer to cloudkumo-p1a-88a5997f9da7-control-plane",
+      "metadata": {
+        "creationTimestamp": "2026-12-13T09:48:34Z",
+        "name": "observer.18f0c73c98f0f517",
+        "namespace": "readiness-p1a-1",
+        "resourceVersion": "455",
+        "uid": "2a81dba3-2a32-4207-864f-d5d7df7ff922"
+      },
+      "reason": "Scheduled",
+      "reportingComponent": "default-scheduler",
+      "reportingInstance": "",
+      "source": {
+        "component": "default-scheduler"
+      },
+      "type": "Normal"
+    },
+    {
+      "apiVersion": "v1",
+      "count": 1,
+      "eventTime": null,
+      "firstTimestamp": "2026-12-13T09:48:34Z",
+      "involvedObject": {
+        "apiVersion": "v1",
+        "fieldPath": "spec.containers{client}",
+        "kind": "Pod",
+        "name": "observer",
+        "namespace": "readiness-p1a-1",
+        "resourceVersion": "452",
+        "uid": "0e14c73f-02c9-47d3-b84f-284488281784"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-12-13T09:48:34Z",
+      "message": "Container image \"busybox:1.37.0\" already present on machine and can be accessed by the pod",
+      "metadata": {
+        "creationTimestamp": "2026-12-13T09:48:34Z",
+        "name": "observer.18f0c73cae579a21",
+        "namespace": "readiness-p1a-1",
+        "resourceVersion": "463",
+        "uid": "8addd5cd-a6f0-437a-894f-f65873b50bcb"
+      },
+      "reason": "Pulled",
+      "reportingComponent": "kubelet",
+      "reportingInstance": "cloudkumo-p1a-88a5997f9da7-control-plane",
+      "source": {
+        "component": "kubelet",
+        "host": "cloudkumo-p1a-88a5997f9da7-control-plane"
+      },
+      "type": "Normal"
+    },
+    {
+      "apiVersion": "v1",
+      "count": 1,
+      "eventTime": null,
+      "firstTimestamp": "2026-12-13T09:48:34Z",
+      "involvedObject": {
+        "apiVersion": "v1",
+        "fieldPath": "spec.containers{client}",
+        "kind": "Pod",
+        "name": "observer",
+        "namespace": "readiness-p1a-1",
+        "resourceVersion": "452",
+        "uid": "0e14c73f-02c9-47d3-b84f-284488281784"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-12-13T09:48:34Z",
+      "message": "Container created",
+      "metadata": {
+        "creationTimestamp": "2026-12-13T09:48:34Z",
+        "name": "observer.18f0c73caedf6f91",
+        "namespace": "readiness-p1a-1",
+        "resourceVersion": "465",
+        "uid": "ebcf890e-2160-403e-aa72-9e46b48a13ae"
+      },
+      "reason": "Created",
+      "reportingComponent": "kubelet",
+      "reportingInstance": "cloudkumo-p1a-88a5997f9da7-control-plane",
+      "source": {
+        "component": "kubelet",
+        "host": "cloudkumo-p1a-88a5997f9da7-control-plane"
+      },
+      "type": "Normal"
+    },
+    {
+      "apiVersion": "v1",
+      "count": 1,
+      "eventTime": null,
+      "firstTimestamp": "2026-12-13T09:48:34Z",
+      "involvedObject": {
+        "apiVersion": "v1",
+        "fieldPath": "spec.containers{client}",
+        "kind": "Pod",
+        "name": "observer",
+        "namespace": "readiness-p1a-1",
+        "resourceVersion": "452",
+        "uid": "0e14c73f-02c9-47d3-b84f-284488281784"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-12-13T09:48:34Z",
+      "message": "Container started",
+      "metadata": {
+        "creationTimestamp": "2026-12-13T09:48:34Z",
+        "name": "observer.18f0c73cb1f78267",
+        "namespace": "readiness-p1a-1",
+        "resourceVersion": "467",
+        "uid": "5ecb6e47-6596-4e0b-93c4-01d2464c4a0f"
+      },
+      "reason": "Started",
+      "reportingComponent": "kubelet",
+      "reportingInstance": "cloudkumo-p1a-88a5997f9da7-control-plane",
+      "source": {
+        "component": "kubelet",
+        "host": "cloudkumo-p1a-88a5997f9da7-control-plane"
+      },
+      "type": "Normal"
+    },
+    {
+      "apiVersion": "v1",
+      "count": 1,
+      "eventTime": null,
+      "firstTimestamp": "2026-12-13T09:48:36Z",
+      "involvedObject": {
+        "apiVersion": "v1",
+        "kind": "Pod",
+        "name": "observer",
+        "namespace": "readiness-p1a-1"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-12-13T09:48:36Z",
+      "message": "Cancelling deletion of Pod readiness-p1a-1/observer",
+      "metadata": {
+        "creationTimestamp": "2026-12-13T09:48:36Z",
+        "name": "observer.18f0c73d0365a97a",
+        "namespace": "readiness-p1a-1",
+        "resourceVersion": "494",
+        "uid": "123ac5cc-26e0-4e71-a92f-27dfa4cfeb02"
+      },
+      "reason": "TaintManagerEviction",
+      "reportingComponent": "taint-eviction-controller",
+      "reportingInstance": "",
+      "source": {
+        "component": "taint-eviction-controller"
+      },
+      "type": "Normal"
+    }
+  ],
+  "kind": "List",
+  "metadata": {
+    "resourceVersion": ""
+  }
+}

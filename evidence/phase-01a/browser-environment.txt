@@ -1,0 +1,9 @@
+Darwin arm64
+ProductName:		macOS
+ProductVersion:		26.4
+BuildVersion:		25E246
+go version go1.27.1 darwin/arm64
+v22.22.2
+Version 5.9.3
+Included with Safari 26.4 (21624.1.16.11.4)
+158.0.8127.109

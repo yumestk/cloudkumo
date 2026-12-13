@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CloudKumo · Readiness 实验</title>
+<link rel="stylesheet" href="/lab.css">
+<script type="module" src="/prototypes/web-readiness/src/app.js"></script>
+</head>
+<body>
+<a class="skip" href="#controls">跳到模拟控制</a>
+<header class="bar"><div><span class="mark" aria-hidden="true">◈</span> CloudKumo <span class="bar-note">/ Readiness 实验</span></div><a href="#evidence">证据与模型规则</a></header>
+<main>
+<section class="intro"><p class="label">Kubernetes 教学原型</p><h1>Pod 在运行，<br class="wide-break">为什么 Service 请求会失败？</h1>
+<p>先记录预测，再注入 Readiness 故障。分别采样 Pod IP 和 Service，沿着事件找到变化从哪里开始。</p>
+<div class="clock"><span>虚拟时间</span><strong id="time">0.000 s</strong><span id="phase">载入引擎</span></div></section>
+<div class="workspace">
+<section class="panel topology" aria-labelledby="topology-title">
+<div class="section-head"><h2 id="topology-title">系统状态</h2><span class="badge">模拟</span></div>
+<div class="topology-grid">
+  <article class="node client-node"><h3>Client</h3><p>新 HTTP 请求</p></article>
+  <article class="node service-node"><h3>Service</h3><p id="route" data-state="idle">未启动</p></article>
+  <article class="node pod-node"><h3>Pod</h3><p id="running" data-state="idle">未启动</p><p id="ready" data-state="idle">Ready 未观测</p></article>
+  <article class="node slice-node"><h3>EndpointSlice</h3><p id="slice" data-state="idle">ready 未观测</p></article>
+  <article class="node probe-node"><h3>Readiness Probe</h3><p id="probe" data-state="idle">等待探针</p></article>
+  <span class="edge request-edge" aria-hidden="true">→</span><span class="edge backend-edge" id="service-path" aria-hidden="true">→</span>
+  <span class="edge publish-edge" aria-hidden="true">↑</span><span class="edge check-edge" aria-hidden="true">↑</span>
+</div>
+<div class="samples" aria-label="最近一次模拟请求">
+  <div><span>Client → Pod IP</span><strong id="sample-pod">未采样</strong></div>
+  <div><span>Client → Service → Pod</span><strong id="sample-service">未采样</strong></div>
+  <small id="sample-time"></small>
+</div>
+</section>
+<aside class="panel prediction">
+<div class="section-head"><h2>你的预测</h2></div>
+<form id="predict">
+<label>Pod 会继续运行吗？<select name="running" required><option value="">选择</option><option>会</option><option>不会</option></select></label>
+<label>容器会重启吗？<select name="restart" required><option value="">选择</option><option>会</option><option>不会</option></select></label>
+<label>Pod IP 仍可访问吗？<select name="pod" required><option value="">选择</option><option>可访问</option><option>不可访问</option></select></label>
+<label>Service 新请求可达吗？<select name="service" required><option value="">选择</option><option>可访问</option><option>不可访问</option></select></label>
+<label>你预计哪些状态会变化？<textarea name="changes" rows="2" required placeholder="写下你的推测"></textarea></label>
+<button id="save-prediction">记录预测</button>
+</form>
+<p id="prediction-feedback" role="status"></p>
+<button id="finish" type="button" disabled>完成实验并查看对照</button>
+</aside>
+<section class="panel controls" id="controls">
+<div class="section-head"><h2>模拟控制</h2></div>
+<div class="button-row">
+<button class="primary" id="play">开始</button><button id="pause" disabled>暂停</button><button id="step">单步</button><button id="reset">重置</button>
+<label>播放速度 <select id="speed"><option value="1">1×</option><option value="2">2×</option><option value="4">4×</option></select></label>
+</div>
+<div class="button-row">
+<button class="fault" id="fault">注入故障</button><button id="restore">恢复探针</button><button id="sample">采样请求</button>
+</div>
+<p class="hint">暂停后可在当前虚拟时刻安排动作。播放速度只影响展示节奏。</p>
+<form id="configuration" class="button-row">
+<label>探针周期（ms）<input id="period" type="number" min="251" max="60000" step="1" required></label>
+<label>连续失败阈值<input id="threshold" type="number" min="1" max="20" step="1" required></label>
+<button>应用并重置</button>
+</form>
+<div class="button-row"><button id="export">导出场景</button><label class="file">导入场景 <input id="import" type="file" accept=".json,application/json"></label></div>
+<p id="error" role="alert"></p>
+</section>
+<section class="panel timeline">
+<div class="section-head"><h2>事件时间线</h2><label><input id="key-only" type="checkbox"> 仅关键事件</label></div>
+<p class="hint" id="event-count">等待第一条模拟事件</p>
+<button id="older" hidden>显示更早事件</button>
+<ol id="events"></ol>
+</section>
+<section class="panel detail" aria-labelledby="detail-title">
+<div class="section-head"><h2 id="detail-title">事件与因果</h2></div>
+<div id="detail"><p class="hint">选取一条事件查看状态差异与因果来源。</p></div>
+</section>
+</div>
+<section class="panel evidence" id="evidence">
+<div class="section-head"><h2>证据与模型规则</h2></div>
+<div class="evidence-grid">
+<div><h3>真实 Kubernetes 观测</h3><p>Kubernetes v1.35.0 · Kind v0.31.0 · macOS ARM64。</p>
+<p id="observation-locked">采样一次故障和一次恢复后，可对照真实观测。</p>
+<div id="observations" hidden><p>Phase 0 三轮中，Readiness 故障期间 Pod IP 可访问，ClusterIP 新请求被拒绝，Pod UID 未变且未重启。</p>
+<p id="extended"></p><a href="/evidence/phase-00-summary.json">Phase 0 三轮观测摘要 JSON</a> <a id="kind-link" hidden href="/evidence/phase-01a/kind/summary.json">Phase 1A 探针补证摘要</a></div></div>
+<div><h3>模拟规则与边界</h3><p>单 Pod、单容器、单非终止端点。连续失败达到阈值后发布 Pod Ready，协调分别传播到 EndpointSlice 和 Service 数据面。</p><p>虚拟传播延迟、同刻排序和种子相位是模拟规则。采样只反映新请求是否有路由资格，既有连接、网络延迟和真实代理规则另有机制。</p></div>
+</div></section>
+</main>
+</body>
+</html>

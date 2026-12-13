@@ -1,0 +1,70 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: demo
+  labels:
+    app: demo
+spec:
+  containers:
+    - name: web
+      image: busybox:1.37.0
+      imagePullPolicy: Never
+      command:
+        - sh
+        - -ec
+        - |
+          mkdir -p /www/cgi-bin
+          echo body-ok >/www/index.html
+          cat >/www/cgi-bin/ready <<'CGI'
+          #!/bin/sh
+          plan="$(cat /tmp/readiness-plan 2>/dev/null || true)"
+          code=200
+          case "$plan" in
+            F*) code=503 ;;
+          esac
+          if [ -n "$plan" ]; then printf '%s' "${plan#?}" >/tmp/readiness-plan; fi
+          printf '%s %s %s\n' "$(date +%s)" "$code" "${plan:-default}" >>/tmp/probes
+          if [ "$code" = 503 ]; then printf 'Status: 503 Service Unavailable\r\n'; fi
+          printf 'Content-Type: text/plain\r\n\r\nreadiness\n'
+          CGI
+          chmod +x /www/cgi-bin/ready
+          echo live >/www/live
+          echo "HTTP server starting on :8080"
+          exec httpd -f -p 8080 -h /www
+      readinessProbe:
+        httpGet:
+          path: /cgi-bin/ready
+          port: 8080
+        periodSeconds: 2
+        timeoutSeconds: 1
+        failureThreshold: 2
+        successThreshold: 1
+      livenessProbe:
+        httpGet:
+          path: /live
+          port: 8080
+        periodSeconds: 2
+        timeoutSeconds: 1
+        failureThreshold: 3
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: demo
+spec:
+  selector:
+    app: demo
+  ports:
+    - port: 8080
+      targetPort: 8080
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: observer
+spec:
+  containers:
+    - name: client
+      image: busybox:1.37.0
+      imagePullPolicy: Never
+      command: ["sleep", "300"]

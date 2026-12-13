@@ -1,0 +1,14 @@
+{
+  "name": "cloudkumo-readiness-prototype",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "bash build.sh",
+    "start": "npm run build && python3 -m http.server 4173 --bind 127.0.0.1 --directory dist"
+  },
+  "devDependencies": {
+    "playwright-core": "1.63.0",
+    "typescript": "5.9.3"
+  }
+}

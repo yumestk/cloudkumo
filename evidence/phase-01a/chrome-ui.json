@@ -1,0 +1,48 @@
+{
+  "ui": [
+    {
+      "engine": "ts",
+      "staleImportRejected": true,
+      "budgetImport": true,
+      "evidenceUnlock": true,
+      "samples": "passed",
+      "initialCause": true,
+      "shortFault": true,
+      "pathChain": [
+        "#15 Service 数据面同步",
+        "#13 EndpointSlice 协调",
+        "#12 Readiness 探针",
+        "#11 注入 Readiness 故障"
+      ],
+      "predictionReveal": true,
+      "parameters": true,
+      "replay": true,
+      "pause": true,
+      "reset": true,
+      "invalidImport": true
+    },
+    {
+      "engine": "go",
+      "staleImportRejected": true,
+      "budgetImport": true,
+      "evidenceUnlock": true,
+      "samples": "passed",
+      "initialCause": true,
+      "shortFault": true,
+      "pathChain": [
+        "#15 Service 数据面同步",
+        "#13 EndpointSlice 协调",
+        "#12 Readiness 探针",
+        "#11 注入 Readiness 故障"
+      ],
+      "predictionReveal": true,
+      "parameters": true,
+      "replay": true,
+      "pause": true,
+      "reset": true,
+      "invalidImport": true
+    }
+  ],
+  "mobileNoOverflow": true,
+  "pageErrors": []
+}

@@ -1,0 +1,6 @@
+{
+  "user_agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+  "error": "Error: late reconcile did not preserve trigger versus actual read",
+  "browser_version": "158.0.8127.109",
+  "browser_mode": "headless local Google Chrome"
+}

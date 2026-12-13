@@ -1,0 +1,110 @@
+[
+  {
+    "trial": "readiness-p1a-1",
+    "endpoint_ready_sequence": [
+      true,
+      false,
+      true,
+      false,
+      true,
+      false,
+      true
+    ],
+    "patterns": {
+      "single-failure": {
+        "observed_probes": "FS",
+        "kind_pod_ready_changes": [],
+        "simulated_pod_ready_changes": [],
+        "pod_ip_requests": 31,
+        "service_requests": 31,
+        "service_nonzero_exit": 0
+      },
+      "quick-recovery": {
+        "observed_probes": "FFS",
+        "kind_pod_ready_changes": [
+          false,
+          true
+        ],
+        "simulated_pod_ready_changes": [
+          false,
+          true
+        ],
+        "pod_ip_requests": 17,
+        "service_requests": 17,
+        "service_nonzero_exit": 1
+      },
+      "repeated": {
+        "observed_probes": "FFSSFFS",
+        "kind_pod_ready_changes": [
+          false,
+          true,
+          false,
+          true
+        ],
+        "simulated_pod_ready_changes": [
+          false,
+          true,
+          false,
+          true
+        ],
+        "pod_ip_requests": 46,
+        "service_requests": 46,
+        "service_nonzero_exit": 2
+      }
+    }
+  },
+  {
+    "trial": "readiness-p1a-2",
+    "endpoint_ready_sequence": [
+      true,
+      false,
+      true,
+      false,
+      true,
+      false,
+      true
+    ],
+    "patterns": {
+      "single-failure": {
+        "observed_probes": "FS",
+        "kind_pod_ready_changes": [],
+        "simulated_pod_ready_changes": [],
+        "pod_ip_requests": 30,
+        "service_requests": 30,
+        "service_nonzero_exit": 0
+      },
+      "quick-recovery": {
+        "observed_probes": "FFS",
+        "kind_pod_ready_changes": [
+          false,
+          true
+        ],
+        "simulated_pod_ready_changes": [
+          false,
+          true
+        ],
+        "pod_ip_requests": 24,
+        "service_requests": 24,
+        "service_nonzero_exit": 0
+      },
+      "repeated": {
+        "observed_probes": "FFSSFFS",
+        "kind_pod_ready_changes": [
+          false,
+          true,
+          false,
+          true
+        ],
+        "simulated_pod_ready_changes": [
+          false,
+          true,
+          false,
+          true
+        ],
+        "pod_ip_requests": 53,
+        "service_requests": 53,
+        "service_nonzero_exit": 1
+      }
+    }
+  }
+]

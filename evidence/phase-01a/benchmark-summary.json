@@ -1,0 +1,302 @@
+{
+  "shared_assets": {
+    "raw_bytes": 6596,
+    "gzip_bytes": 2848
+  },
+  "candidate_assets": {
+    "ts": {
+      "raw_bytes": 6446,
+      "gzip_bytes": 1974
+    },
+    "go": {
+      "raw_bytes": 4521455,
+      "gzip_bytes": 1241981
+    }
+  },
+  "browsers": {
+    "chrome": {
+      "ts": {
+        "new_worker_first_event_ms": {
+          "n": 7,
+          "min": 3.4,
+          "median": 5,
+          "max": 31.2
+        },
+        "first_sample_ms": 31.2,
+        "warm_init_and_step_ms": {
+          "n": 7,
+          "min": 0,
+          "median": 0.1,
+          "max": 4.2
+        },
+        "step_rtt_ms": {
+          "n": 7,
+          "min": 0,
+          "median": 0,
+          "max": 0.1
+        },
+        "batch64_rtt_ms": {
+          "n": 56,
+          "min": 0,
+          "median": 0.1,
+          "max": 0.4
+        },
+        "batch64_compute_ms": {
+          "n": 56,
+          "min": 0,
+          "median": 0.0,
+          "max": 0.2
+        },
+        "batch64_noncompute_ms": {
+          "n": 56,
+          "min": 0,
+          "median": 0.1,
+          "max": 0.4
+        },
+        "batch64_reply_bytes": {
+          "n": 56,
+          "min": 32311,
+          "median": 32723.0,
+          "max": 32723
+        },
+        "terminate_inflight_ms": {
+          "n": 7,
+          "min": 0,
+          "median": 0,
+          "max": 0
+        },
+        "heartbeat_gap_ms": {
+          "n": 14,
+          "min": 14.3,
+          "median": 15.95,
+          "max": 17.1
+        },
+        "frame_gap_ms": {
+          "n": 13,
+          "min": 10.5,
+          "median": 16.7,
+          "max": 16.7
+        },
+        "application_smoke": {
+          "paused": true,
+          "reset_empty": true,
+          "initial_cause": true,
+          "pause_observed_ms": 0,
+          "reset_observed_ms": 23.199999928474426
+        }
+      },
+      "go": {
+        "new_worker_first_event_ms": {
+          "n": 7,
+          "min": 23.4,
+          "median": 25,
+          "max": 34.1
+        },
+        "first_sample_ms": 34.1,
+        "warm_init_and_step_ms": {
+          "n": 7,
+          "min": 0.1,
+          "median": 0.2,
+          "max": 30.6
+        },
+        "step_rtt_ms": {
+          "n": 7,
+          "min": 0,
+          "median": 0.1,
+          "max": 0.5
+        },
+        "batch64_rtt_ms": {
+          "n": 56,
+          "min": 0.3,
+          "median": 0.5,
+          "max": 4.9
+        },
+        "batch64_compute_ms": {
+          "n": 56,
+          "min": 0.2,
+          "median": 0.4,
+          "max": 4.7
+        },
+        "batch64_noncompute_ms": {
+          "n": 56,
+          "min": 0,
+          "median": 0.1,
+          "max": 1.7
+        },
+        "batch64_reply_bytes": {
+          "n": 56,
+          "min": 32311,
+          "median": 32723.0,
+          "max": 32723
+        },
+        "terminate_inflight_ms": {
+          "n": 7,
+          "min": 0,
+          "median": 0,
+          "max": 0.1
+        },
+        "heartbeat_gap_ms": {
+          "n": 21,
+          "min": 14.6,
+          "median": 15.9,
+          "max": 17.5
+        },
+        "frame_gap_ms": {
+          "n": 21,
+          "min": -1.9,
+          "median": 16.7,
+          "max": 16.8
+        },
+        "application_smoke": {
+          "paused": true,
+          "reset_empty": true,
+          "initial_cause": true,
+          "pause_observed_ms": 0.09999990463256836,
+          "reset_observed_ms": 84.89999997615814
+        }
+      }
+    },
+    "safari": {
+      "ts": {
+        "new_worker_first_event_ms": {
+          "n": 7,
+          "min": 5,
+          "median": 6,
+          "max": 19
+        },
+        "first_sample_ms": 19,
+        "warm_init_and_step_ms": {
+          "n": 7,
+          "min": 0,
+          "median": 0,
+          "max": 6
+        },
+        "step_rtt_ms": {
+          "n": 7,
+          "min": 0,
+          "median": 0,
+          "max": 0
+        },
+        "batch64_rtt_ms": {
+          "n": 56,
+          "min": 0,
+          "median": 0.0,
+          "max": 1.0
+        },
+        "batch64_compute_ms": {
+          "n": 56,
+          "min": 0,
+          "median": 0.0,
+          "max": 1
+        },
+        "batch64_noncompute_ms": {
+          "n": 56,
+          "min": 0,
+          "median": 0.0,
+          "max": 1.0
+        },
+        "batch64_reply_bytes": {
+          "n": 56,
+          "min": 32311,
+          "median": 32723.0,
+          "max": 32723
+        },
+        "terminate_inflight_ms": {
+          "n": 7,
+          "min": 0,
+          "median": 0,
+          "max": 0
+        },
+        "heartbeat_gap_ms": {
+          "n": 13,
+          "min": 16,
+          "median": 17,
+          "max": 21
+        },
+        "frame_gap_ms": {
+          "n": 15,
+          "min": 0,
+          "median": 17,
+          "max": 18
+        },
+        "application_smoke": {
+          "paused": true,
+          "reset_empty": true,
+          "initial_cause": true,
+          "pause_observed_ms": 0,
+          "reset_observed_ms": 23
+        }
+      },
+      "go": {
+        "new_worker_first_event_ms": {
+          "n": 7,
+          "min": 24.0,
+          "median": 29,
+          "max": 48
+        },
+        "first_sample_ms": 48,
+        "warm_init_and_step_ms": {
+          "n": 7,
+          "min": 0,
+          "median": 0,
+          "max": 34
+        },
+        "step_rtt_ms": {
+          "n": 7,
+          "min": 0,
+          "median": 0,
+          "max": 1
+        },
+        "batch64_rtt_ms": {
+          "n": 56,
+          "min": 0,
+          "median": 1.0,
+          "max": 5
+        },
+        "batch64_compute_ms": {
+          "n": 56,
+          "min": 0,
+          "median": 0.0,
+          "max": 5
+        },
+        "batch64_noncompute_ms": {
+          "n": 56,
+          "min": 0,
+          "median": 0.0,
+          "max": 1.0
+        },
+        "batch64_reply_bytes": {
+          "n": 56,
+          "min": 32311,
+          "median": 32723.0,
+          "max": 32723
+        },
+        "terminate_inflight_ms": {
+          "n": 7,
+          "min": 0,
+          "median": 0,
+          "max": 0
+        },
+        "heartbeat_gap_ms": {
+          "n": 22,
+          "min": 16,
+          "median": 20.0,
+          "max": 21.0
+        },
+        "frame_gap_ms": {
+          "n": 26,
+          "min": 2,
+          "median": 17.0,
+          "max": 18
+        },
+        "application_smoke": {
+          "paused": true,
+          "reset_empty": true,
+          "initial_cause": true,
+          "pause_observed_ms": 0,
+          "reset_observed_ms": 62
+        }
+      }
+    }
+  }
+}

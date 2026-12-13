@@ -1,0 +1,66 @@
+[
+  {
+    "single-failure": {
+      "verified": "FS",
+      "uid_stable": true,
+      "running": true,
+      "zero_restarts": true,
+      "unready_samples": 0,
+      "slice_unready_samples": 0,
+      "mixed_samples": 0,
+      "elapsed_ms": 3829
+    },
+    "quick-recovery": {
+      "verified": "FFS",
+      "uid_stable": true,
+      "running": true,
+      "zero_restarts": true,
+      "unready_samples": 0,
+      "slice_unready_samples": 0,
+      "mixed_samples": 0,
+      "elapsed_ms": 2741
+    },
+    "repeated": {
+      "verified": "FFSSFFS",
+      "uid_stable": true,
+      "running": true,
+      "zero_restarts": true,
+      "unready_samples": 0,
+      "slice_unready_samples": 0,
+      "mixed_samples": 0,
+      "elapsed_ms": 8431
+    }
+  },
+  {
+    "single-failure": {
+      "verified": "FS",
+      "uid_stable": true,
+      "running": true,
+      "zero_restarts": true,
+      "unready_samples": 0,
+      "slice_unready_samples": 0,
+      "mixed_samples": 0,
+      "elapsed_ms": 3706
+    },
+    "quick-recovery": {
+      "verified": "FFS",
+      "uid_stable": true,
+      "running": true,
+      "zero_restarts": true,
+      "unready_samples": 0,
+      "slice_unready_samples": 0,
+      "mixed_samples": 0,
+      "elapsed_ms": 2766
+    },
+    "repeated": {
+      "verified": "FFSSFFS",
+      "uid_stable": true,
+      "running": true,
+      "zero_restarts": true,
+      "unready_samples": 0,
+      "slice_unready_samples": 0,
+      "mixed_samples": 0,
+      "elapsed_ms": 8453
+    }
+  }
+]

@@ -1,3 +1,6 @@
 .phase00-local/
 __pycache__/
 .DS_Store
+
+/prototypes/web-readiness/node_modules/
+/prototypes/web-readiness/dist/

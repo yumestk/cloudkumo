@@ -1,0 +1,220 @@
+{
+  "apiVersion": "v1",
+  "kind": "Pod",
+  "metadata": {
+    "annotations": {
+      "kubectl.kubernetes.io/last-applied-configuration": "{\"apiVersion\":\"v1\",\"kind\":\"Pod\",\"metadata\":{\"annotations\":{},\"labels\":{\"app\":\"demo\"},\"name\":\"demo\",\"namespace\":\"readiness-p1a-1\"},\"spec\":{\"containers\":[{\"command\":[\"sh\",\"-ec\",\"mkdir -p /www/cgi-bin\\necho body-ok \\u003e/www/index.html\\ncat \\u003e/www/cgi-bin/ready \\u003c\\u003c'CGI'\\n#!/bin/sh\\nplan=\\\"$(cat /tmp/readiness-plan 2\\u003e/dev/null || true)\\\"\\ncode=200\\ncase \\\"$plan\\\" in\\n  F*) code=503 ;;\\nesac\\nif [ -n \\\"$plan\\\" ]; then printf '%s' \\\"${plan#?}\\\" \\u003e/tmp/readiness-plan; fi\\nprintf '%s %s %s\\\\n' \\\"$(date +%s)\\\" \\\"$code\\\" \\\"${plan:-default}\\\" \\u003e\\u003e/tmp/probes\\nif [ \\\"$code\\\" = 503 ]; then printf 'Status: 503 Service Unavailable\\\\r\\\\n'; fi\\nprintf 'Content-Type: text/plain\\\\r\\\\n\\\\r\\\\nreadiness\\\\n'\\nCGI\\nchmod +x /www/cgi-bin/ready\\necho live \\u003e/www/live\\necho \\\"HTTP server starting on :8080\\\"\\nexec httpd -f -p 8080 -h /www\\n\"],\"image\":\"busybox:1.37.0\",\"imagePullPolicy\":\"Never\",\"livenessProbe\":{\"failureThreshold\":3,\"httpGet\":{\"path\":\"/live\",\"port\":8080},\"periodSeconds\":2,\"timeoutSeconds\":1},\"name\":\"web\",\"readinessProbe\":{\"failureThreshold\":2,\"httpGet\":{\"path\":\"/cgi-bin/ready\",\"port\":8080},\"periodSeconds\":2,\"successThreshold\":1,\"timeoutSeconds\":1}}]}}\n"
+    },
+    "creationTimestamp": "2026-12-13T09:48:34Z",
+    "generation": 1,
+    "labels": {
+      "app": "demo"
+    },
+    "name": "demo",
+    "namespace": "readiness-p1a-1",
+    "resourceVersion": "540",
+    "uid": "bd01eb23-cd02-4fe7-93d3-077a67929734"
+  },
+  "spec": {
+    "containers": [
+      {
+        "command": [
+          "sh",
+          "-ec",
+          "mkdir -p /www/cgi-bin\necho body-ok >/www/index.html\ncat >/www/cgi-bin/ready <<'CGI'\n#!/bin/sh\nplan=\"$(cat /tmp/readiness-plan 2>/dev/null || true)\"\ncode=200\ncase \"$plan\" in\n  F*) code=503 ;;\nesac\nif [ -n \"$plan\" ]; then printf '%s' \"${plan#?}\" >/tmp/readiness-plan; fi\nprintf '%s %s %s\\n' \"$(date +%s)\" \"$code\" \"${plan:-default}\" >>/tmp/probes\nif [ \"$code\" = 503 ]; then printf 'Status: 503 Service Unavailable\\r\\n'; fi\nprintf 'Content-Type: text/plain\\r\\n\\r\\nreadiness\\n'\nCGI\nchmod +x /www/cgi-bin/ready\necho live >/www/live\necho \"HTTP server starting on :8080\"\nexec httpd -f -p 8080 -h /www\n"
+        ],
+        "image": "busybox:1.37.0",
+        "imagePullPolicy": "Never",
+        "livenessProbe": {
+          "failureThreshold": 3,
+          "httpGet": {
+            "path": "/live",
+            "port": 8080,
+            "scheme": "HTTP"
+          },
+          "periodSeconds": 2,
+          "successThreshold": 1,
+          "timeoutSeconds": 1
+        },
+        "name": "web",
+        "readinessProbe": {
+          "failureThreshold": 2,
+          "httpGet": {
+            "path": "/cgi-bin/ready",
+            "port": 8080,
+            "scheme": "HTTP"
+          },
+          "periodSeconds": 2,
+          "successThreshold": 1,
+          "timeoutSeconds": 1
+        },
+        "resources": {},
+        "terminationMessagePath": "/dev/termination-log",
+        "terminationMessagePolicy": "File",
+        "volumeMounts": [
+          {
+            "mountPath": "/var/run/secrets/kubernetes.io/serviceaccount",
+            "name": "kube-api-access-wkzdl",
+            "readOnly": true
+          }
+        ]
+      }
+    ],
+    "dnsPolicy": "ClusterFirst",
+    "enableServiceLinks": true,
+    "nodeName": "cloudkumo-p1a-88a5997f9da7-control-plane",
+    "preemptionPolicy": "PreemptLowerPriority",
+    "priority": 0,
+    "restartPolicy": "Always",
+    "schedulerName": "default-scheduler",
+    "securityContext": {},
+    "serviceAccount": "default",
+    "serviceAccountName": "default",
+    "terminationGracePeriodSeconds": 30,
+    "tolerations": [
+      {
+        "effect": "NoExecute",
+        "key": "node.kubernetes.io/not-ready",
+        "operator": "Exists",
+        "tolerationSeconds": 300
+      },
+      {
+        "effect": "NoExecute",
+        "key": "node.kubernetes.io/unreachable",
+        "operator": "Exists",
+        "tolerationSeconds": 300
+      }
+    ],
+    "volumes": [
+      {
+        "name": "kube-api-access-wkzdl",
+        "projected": {
+          "defaultMode": 420,
+          "sources": [
+            {
+              "serviceAccountToken": {
+                "expirationSeconds": 3607,
+                "path": "token"
+              }
+            },
+            {
+              "configMap": {
+                "items": [
+                  {
+                    "key": "ca.crt",
+                    "path": "ca.crt"
+                  }
+                ],
+                "name": "kube-root-ca.crt"
+              }
+            },
+            {
+              "downwardAPI": {
+                "items": [
+                  {
+                    "fieldRef": {
+                      "apiVersion": "v1",
+                      "fieldPath": "metadata.namespace"
+                    },
+                    "path": "namespace"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "status": {
+    "conditions": [
+      {
+        "lastProbeTime": null,
+        "lastTransitionTime": "2026-12-13T09:48:35Z",
+        "observedGeneration": 1,
+        "status": "True",
+        "type": "PodReadyToStartContainers"
+      },
+      {
+        "lastProbeTime": null,
+        "lastTransitionTime": "2026-12-13T09:48:34Z",
+        "observedGeneration": 1,
+        "status": "True",
+        "type": "Initialized"
+      },
+      {
+        "lastProbeTime": null,
+        "lastTransitionTime": "2026-12-13T09:48:53Z",
+        "observedGeneration": 1,
+        "status": "True",
+        "type": "Ready"
+      },
+      {
+        "lastProbeTime": null,
+        "lastTransitionTime": "2026-12-13T09:48:53Z",
+        "observedGeneration": 1,
+        "status": "True",
+        "type": "ContainersReady"
+      },
+      {
+        "lastProbeTime": null,
+        "lastTransitionTime": "2026-12-13T09:48:34Z",
+        "observedGeneration": 1,
+        "status": "True",
+        "type": "PodScheduled"
+      }
+    ],
+    "containerStatuses": [
+      {
+        "containerID": "containerd://1ab9ea5636b708c4f8f7b6eb204e33f49a1ad4cbf57043eeb6077618d3cce617",
+        "image": "docker.io/library/busybox:1.37.0",
+        "imageID": "sha256:ad4f11f7c85f87c0a6d6c0fe492ad53f9cdcff6e8c88b881360c70eff701c67b",
+        "lastState": {},
+        "name": "web",
+        "ready": true,
+        "resources": {},
+        "restartCount": 0,
+        "started": true,
+        "state": {
+          "running": {
+            "startedAt": "2026-12-13T09:48:34Z"
+          }
+        },
+        "user": {
+          "linux": {
+            "gid": 0,
+            "supplementalGroups": [
+              0,
+              10
+            ],
+            "uid": 0
+          }
+        },
+        "volumeMounts": [
+          {
+            "mountPath": "/var/run/secrets/kubernetes.io/serviceaccount",
+            "name": "kube-api-access-wkzdl",
+            "readOnly": true,
+            "recursiveReadOnly": "Disabled"
+          }
+        ]
+      }
+    ],
+    "hostIP": "172.21.0.2",
+    "hostIPs": [
+      {
+        "ip": "172.21.0.2"
+      }
+    ],
+    "observedGeneration": 1,
+    "phase": "Running",
+    "podIP": "10.244.0.5",
+    "podIPs": [
+      {
+        "ip": "10.244.0.5"
+      }
+    ],
+    "qosClass": "BestEffort",
+    "startTime": "2026-12-13T09:48:34Z"
+  }
+}
